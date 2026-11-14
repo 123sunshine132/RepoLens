@@ -1,0 +1,39 @@
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+*.tsbuildinfo
+npm-debug.log*
+
+# Runtime Data & Snapshots
+data/
+repo_snapshots/
+*.db
+*.sqlite3
+
+# Evaluation Temp Caches
+evaluation/results/*.tmp
+evaluation/cache/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

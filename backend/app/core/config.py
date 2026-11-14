@@ -1,0 +1,56 @@
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic import Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    """Application settings loaded from environment variables."""
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    # Application
+    app_env: str = "development"
+    app_debug: bool = True
+    app_host: str = "0.0.0.0"
+    app_port: int = 8000
+    app_version: str = "0.1.0"
+
+    # Snapshot Storage & Ingestion Limits
+    repo_storage_dir: Path = Field(default=Path("/data/repos"))
+    git_clone_timeout: int = 120
+    max_repo_size_mb: int = 200
+    max_files_per_repo: int = 2000
+    max_file_size_bytes: int = 524288
+    max_job_dispatch_attempts: int = 3
+    job_redispatch_interval_seconds: int = 300
+    job_max_queue_wait_seconds: int = 3600
+    job_stale_timeout_seconds: int = 600
+
+    # PostgreSQL
+    database_url: str = "postgresql+asyncpg://repolens:repolens@localhost:5432/repolens"
+
+    # Qdrant
+    qdrant_url: str = "http://localhost:6333"
+    qdrant_api_key: str | None = None
+    qdrant_collection_prefix: str = "repolens_build_"
+
+    # Redis & Celery
+    redis_url: str = "redis://localhost:6379/0"
+    celery_broker_url: str = "redis://localhost:6379/1"
+    celery_result_backend: str = "redis://localhost:6379/2"
+    session_lock_ttl_seconds: int = 120
+
+    # Frontend CORS
+    frontend_origin: str = "http://localhost:3000"
+
+
+@lru_cache(maxsize=1)
+def get_settings() -> Settings:
+    """Return cached application settings instance."""
+    return Settings()
