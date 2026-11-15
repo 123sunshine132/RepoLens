@@ -13,6 +13,9 @@ celery_app = Celery(
 
 celery_app.conf.update(
     task_acks_late=False,
+    broker_transport_options={"socket_connect_timeout": 3, "socket_timeout": 3},
+    broker_connection_timeout=3,
+    task_publish_retry=False,
     task_serializer="json",
     result_serializer="json",
     accept_content=["json"],

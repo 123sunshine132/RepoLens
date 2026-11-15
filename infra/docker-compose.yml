@@ -58,6 +58,7 @@ services:
       CELERY_BROKER_URL: redis://redis:6379/1
       CELERY_RESULT_BACKEND: redis://redis:6379/2
       REPO_STORAGE_DIR: /data/repos
+    command: ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]
     ports:
       - "${BACKEND_HOST_PORT:-8000}:8000"
     volumes:
@@ -81,6 +82,32 @@ services:
       dockerfile: Dockerfile
     restart: unless-stopped
     command: ["celery", "-A", "worker.celery_app:celery_app", "worker", "--loglevel=info"]
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-repolens}:${POSTGRES_PASSWORD:-repolens}@postgres:5432/${POSTGRES_DB:-repolens}
+      QDRANT_URL: http://qdrant:6333
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
+      CELERY_RESULT_BACKEND: redis://redis:6379/2
+      REPO_STORAGE_DIR: /data/repos
+    volumes:
+      - repo_snapshots:/data/repos:rw
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  maintenance:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    command: ["python", "-m", "worker.maintenance"]
     env_file:
       - path: ../.env
         required: false

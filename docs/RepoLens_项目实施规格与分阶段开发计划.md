@@ -287,7 +287,7 @@ PostgreSQL 为权威存储，所有主键统一采用 `UUID`。
 | `version_id` | `UUID` | 外键 -> `repository_versions.id ON DELETE CASCADE` |
 | `build_no` | `INTEGER` | 同一 `version_id` 下递增构建号（1, 2, ...） |
 | `purpose` | `VARCHAR` | `SERVING`（线上服务构建）/ `EVALUATION`（消融评估专用，**永不自动激活为 `active_build_id`**） |
-| `status` | `VARCHAR` | `PENDING` / `BUILDING` / `READY` / `FAILED` / `CANCELLED` / `ARCHIVED` |
+| `status` | `VARCHAR` | `PENDING` / `BUILDING` / `PARSED` / `READY` / `FAILED` / `CANCELLED` / `ARCHIVED` |
 | `parser_version` | `VARCHAR` | 解析器与消歧规则版本（如 `v1.3`） |
 | `chunk_strategy` | `VARCHAR` | `ast`（主索引）/ `fixed`（评估基线构建） |
 | `qdrant_collection` | `VARCHAR` | 专属 Qdrant Collection 名称（如 `repolens_build_{uuid_hex}`） |
@@ -879,6 +879,11 @@ repolens/
 
 ### 目标
 落地 `repository_versions` + `index_builds`（区分 `SERVING / EVALUATION`）双层 Schema、带未派发补偿/排队保护/CAS/心跳/Compare-And-Commit 竞态保护的索引框架、包根探测、Tree-sitter 解析与三级容错 AST Chunking（维护精确 `source_spans` 与 `search_text` 硬上限）。
+
+### 阶段边界修订（开发者确认，2026-11-15）
+- 新增 PARSED：阶段1解析任务 SUCCESS、构建 PARSED，不修改 active_build_id；阶段2为已有构建新增向量任务，真实向量校验后才进入 READY。阶段1实现并测试最终激活事务，但实际导入绝不伪造向量。
+- 独立轻量维护进程复用后端镜像，每15秒巡检 PG，不依赖 Broker 投递维护任务；处理派发补偿、超时及幂等删除。
+- 未指定来源的源码浏览仍按活跃构建路由；阶段1必须显式选择 version_id 或 build_id。静态 RepoMap 按文件/符号分页，不提前实现 PageRank。
 
 ### 任务
 1. 建立全部核心表 Models 与 Alembic 迁移（含 `purpose`、`sparse_config`、`source_spans`、`client_request_id` 与 `uq_active_index_job_per_build` 部分唯一索引）。

@@ -32,3 +32,11 @@ backend-lint:
 
 frontend-check:
 	cd frontend && npm audit --audit-level=high && npm run typecheck && npm run build
+
+.PHONY: verify-phase1 backend-integration
+verify-phase1:
+	python3 infra/verify_phase1_runtime.py
+
+backend-integration:
+	@test -n "$(DATABASE_URL)" || (echo "Set DATABASE_URL to a dedicated test database"; exit 1)
+	cd backend && uv run alembic upgrade head && uv run pytest tests/integration -v

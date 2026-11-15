@@ -1,0 +1,20 @@
+{
+  "pythonVersion": "3.12",
+  "typeCheckingMode": "standard",
+  "venvPath": "backend",
+  "venv": ".venv",
+  "include": [
+    "backend/app",
+    "backend/worker",
+    "backend/tests",
+    "infra"
+  ],
+  "executionEnvironments": [
+    {
+      "root": "backend"
+    },
+    {
+      "root": "infra"
+    }
+  ]
+}

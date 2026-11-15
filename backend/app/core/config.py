@@ -32,6 +32,12 @@ class Settings(BaseSettings):
     job_max_queue_wait_seconds: int = 3600
     job_stale_timeout_seconds: int = 600
 
+    code_chunk_max_tokens: int = 1200
+    header_reserved_tokens: int = 200
+    code_chunk_overlap_tokens: int = 100
+    embedding_model: str = "Qwen/Qwen3-Embedding-0.6B"
+    embedding_dim: int = 1024
+
     # PostgreSQL
     database_url: str = "postgresql+asyncpg://repolens:repolens@localhost:5432/repolens"
 
