@@ -33,12 +33,17 @@ async def inspect_job(job_id: UUID) -> None:
     collection = None
     try:
         async with locked_job(job_id) as (_, _, _, build, job):
-            action = recovery_action(job)
-            if action and action != "DISPATCH":
-                job.status = build.status = "FAILED"
-                job.error_message = build.error_message = action
-                job.finished_at = now()
+            if build.status == "CANCELLED":
+                if job.status in {"QUEUED", "RUNNING"}:
+                    job.status, job.finished_at = "CANCELLED", now()
                 collection = build.qdrant_collection
+            else:
+                action = recovery_action(job)
+                if action and action != "DISPATCH":
+                    job.status = build.status = "FAILED"
+                    job.error_message = build.error_message = action
+                    job.finished_at = now()
+                    collection = build.qdrant_collection
     except Fenced:
         return
     if collection:

@@ -1,0 +1,557 @@
+{
+  "repositories": {
+    "typer": {
+      "url": "https://github.com/fastapi/typer",
+      "commit_sha": "38cbb1f4784f116cfc77c0fff7ecd3cad8aa2275"
+    },
+    "httpx": {
+      "url": "https://github.com/encode/httpx",
+      "commit_sha": "26d48e0634e6ee9cdc0533996db289ce4b430177"
+    }
+  },
+  "questions": [
+    {
+      "id": "typer-01",
+      "repository_id": "typer",
+      "commit_sha": "38cbb1f4784f116cfc77c0fff7ecd3cad8aa2275",
+      "category": "定位",
+      "question": "Typer.command 装饰器把 Python 回调登记到哪个属性，装饰后会返回什么？",
+      "answerability": "ANSWERABLE",
+      "expected_files": [
+        "typer/main.py"
+      ],
+      "expected_symbols": [
+        {
+          "path": "typer/main.py",
+          "name": "Typer.command"
+        }
+      ],
+      "expected_line_spans": [
+        {
+          "path": "typer/main.py",
+          "start": 247,
+          "end": 269
+        }
+      ],
+      "key_facts": [
+        "装饰器把包含 callback 的 CommandInfo 追加到 registered_commands。",
+        "装饰器原样返回 f。"
+      ]
+    },
+    {
+      "id": "typer-02",
+      "repository_id": "typer",
+      "commit_sha": "38cbb1f4784f116cfc77c0fff7ecd3cad8aa2275",
+      "category": "逻辑",
+      "question": "Typer 的 get_command 在什么条件下构建 Click Group，而不是单独的 Command？",
+      "answerability": "ANSWERABLE",
+      "expected_files": [
+        "typer/main.py"
+      ],
+      "expected_symbols": [
+        {
+          "path": "typer/main.py",
+          "name": "get_command"
+        }
+      ],
+      "expected_line_spans": [
+        {
+          "path": "typer/main.py",
+          "start": 355,
+          "end": 367
+        }
+      ],
+      "key_facts": [
+        "已注册 callback、实例信息自带 callback、已注册子组或多条命令均走 get_group。"
+      ]
+    },
+    {
+      "id": "typer-03",
+      "repository_id": "typer",
+      "commit_sha": "38cbb1f4784f116cfc77c0fff7ecd3cad8aa2275",
+      "category": "逻辑",
+      "question": "如果 add_typer 注册的子组没有名字，get_group_from_info 怎样处理子命令和回调？",
+      "answerability": "ANSWERABLE",
+      "expected_files": [
+        "typer/main.py"
+      ],
+      "expected_symbols": [
+        {
+          "path": "typer/main.py",
+          "name": "get_group_from_info"
+        }
+      ],
+      "expected_line_spans": [
+        {
+          "path": "typer/main.py",
+          "start": 489,
+          "end": 504
+        }
+      ],
+      "key_facts": [
+        "无名子组的命令合并到父级 commands。",
+        "无名子组有 callback 时发出 warnings.warn。"
+      ]
+    },
+    {
+      "id": "typer-04",
+      "repository_id": "typer",
+      "commit_sha": "38cbb1f4784f116cfc77c0fff7ecd3cad8aa2275",
+      "category": "逻辑",
+      "question": "Typer 的 get_callback 包装层何时从 Click 取当前 Context，又如何覆盖收到的参数值？",
+      "answerability": "ANSWERABLE",
+      "expected_files": [
+        "typer/main.py"
+      ],
+      "expected_symbols": [
+        {
+          "path": "typer/main.py",
+          "name": "get_callback"
+        }
+      ],
+      "expected_line_spans": [
+        {
+          "path": "typer/main.py",
+          "start": 689,
+          "end": 698
+        }
+      ],
+      "key_facts": [
+        "收到的 kwargs 先按参数名应用 convertors 或直接赋值。",
+        "识别到 context_param_name 时调用 click.get_current_context() 注入，再调用用户回调。"
+      ]
+    },
+    {
+      "id": "typer-05",
+      "repository_id": "typer",
+      "commit_sha": "38cbb1f4784f116cfc77c0fff7ecd3cad8aa2275",
+      "category": "定位",
+      "question": "get_click_param 怎样从缺省值判断一个参数是必填 Argument 还是带默认值的 Option？",
+      "answerability": "ANSWERABLE",
+      "expected_files": [
+        "typer/main.py"
+      ],
+      "expected_symbols": [
+        {
+          "path": "typer/main.py",
+          "name": "get_click_param"
+        }
+      ],
+      "expected_line_spans": [
+        {
+          "path": "typer/main.py",
+          "start": 812,
+          "end": 824
+        }
+      ],
+      "key_facts": [
+        "ParameterInfo 显式配置优先。",
+        "没有默认值或默认值为 Required 时创建必填 ArgumentInfo，否则保存默认值并创建 OptionInfo。"
+      ]
+    },
+    {
+      "id": "typer-06",
+      "repository_id": "typer",
+      "commit_sha": "38cbb1f4784f116cfc77c0fff7ecd3cad8aa2275",
+      "category": "跨文件",
+      "question": "Typer 显示 shell completion 脚本时，如何拼出 complete_var 并选择对应 shell 的模板？",
+      "answerability": "ANSWERABLE",
+      "expected_files": [
+        "typer/completion.py",
+        "typer/_completion_shared.py"
+      ],
+      "expected_symbols": [
+        {
+          "path": "typer/completion.py",
+          "name": "show_callback"
+        },
+        {
+          "path": "typer/_completion_shared.py",
+          "name": "get_completion_script"
+        }
+      ],
+      "expected_line_spans": [
+        {
+          "path": "typer/completion.py",
+          "start": 47,
+          "end": 62
+        },
+        {
+          "path": "typer/_completion_shared.py",
+          "start": 82,
+          "end": 95
+        }
+      ],
+      "key_facts": [
+        "从根命令名构造 _NAME_COMPLETE，连字符替换为下划线并转大写。",
+        "get_completion_script 按 shell 取模板，注入命令名、函数名和环境变量。"
+      ]
+    },
+    {
+      "id": "typer-07",
+      "repository_id": "typer",
+      "commit_sha": "38cbb1f4784f116cfc77c0fff7ecd3cad8aa2275",
+      "category": "跨文件",
+      "question": "--install-completion 的回调调用何处安装 Bash 补全？会更新哪些用户文件？",
+      "answerability": "ANSWERABLE",
+      "expected_files": [
+        "typer/completion.py",
+        "typer/_completion_shared.py"
+      ],
+      "expected_symbols": [
+        {
+          "path": "typer/completion.py",
+          "name": "install_callback"
+        },
+        {
+          "path": "typer/_completion_shared.py",
+          "name": "install_bash"
+        }
+      ],
+      "expected_line_spans": [
+        {
+          "path": "typer/completion.py",
+          "start": 35,
+          "end": 44
+        },
+        {
+          "path": "typer/_completion_shared.py",
+          "start": 98,
+          "end": 121
+        }
+      ],
+      "key_facts": [
+        "install_callback 在非 resilient parsing 且参数为真时调用 install。",
+        "install_bash 写 ~/.bash_completions/<prog>.sh，并确保 ~/.bashrc 含 source 行。"
+      ]
+    },
+    {
+      "id": "typer-08",
+      "repository_id": "typer",
+      "commit_sha": "38cbb1f4784f116cfc77c0fff7ecd3cad8aa2275",
+      "category": "定位",
+      "question": "Typer 应用执行失败时在哪里给异常附加 pretty exception 配置？",
+      "answerability": "ANSWERABLE",
+      "expected_files": [
+        "typer/main.py"
+      ],
+      "expected_symbols": [
+        {
+          "path": "typer/main.py",
+          "name": "Typer.__call__"
+        }
+      ],
+      "expected_line_spans": [
+        {
+          "path": "typer/main.py",
+          "start": 319,
+          "end": 340
+        }
+      ],
+      "key_facts": [
+        "Typer.__call__ 安装 except_hook，并给原异常附加 DeveloperExceptionConfig 后重新抛出。"
+      ]
+    },
+    {
+      "id": "typer-09",
+      "repository_id": "typer",
+      "commit_sha": "38cbb1f4784f116cfc77c0fff7ecd3cad8aa2275",
+      "category": "无答案",
+      "question": "Typer 的 RedisCompletionBackend 在生成 shell 补全之前怎样刷新共享 Redis 缓存？",
+      "answerability": "UNANSWERABLE",
+      "expected_files": [],
+      "expected_symbols": [],
+      "expected_line_spans": [],
+      "key_facts": []
+    },
+    {
+      "id": "typer-10",
+      "repository_id": "typer",
+      "commit_sha": "38cbb1f4784f116cfc77c0fff7ecd3cad8aa2275",
+      "category": "无答案",
+      "question": "Typer 在注册命令后如何通过其内置 gRPC 服务下发远程 CLI 插件？",
+      "answerability": "UNANSWERABLE",
+      "expected_files": [],
+      "expected_symbols": [],
+      "expected_line_spans": [],
+      "key_facts": []
+    },
+    {
+      "id": "httpx-01",
+      "repository_id": "httpx",
+      "commit_sha": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+      "category": "逻辑",
+      "question": "HTTPX 给 Client 设置带子路径的 base_url 后，用 /path 构建请求会怎样拼接路径？",
+      "answerability": "ANSWERABLE",
+      "expected_files": [
+        "httpx/_client.py"
+      ],
+      "expected_symbols": [
+        {
+          "path": "httpx/_client.py",
+          "name": "BaseClient._merge_url"
+        }
+      ],
+      "expected_line_spans": [
+        {
+          "path": "httpx/_client.py",
+          "start": 397,
+          "end": 411
+        }
+      ],
+      "key_facts": [
+        "相对地址会去掉开头的斜杠后追加到保证以斜杠结尾的 base URL 子路径。",
+        "绝对 URL 直接返回。"
+      ]
+    },
+    {
+      "id": "httpx-02",
+      "repository_id": "httpx",
+      "commit_sha": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+      "category": "跨文件",
+      "question": "HTTPX Client.build_request 在请求发出前如何合并默认 query 参数，遇到同名键以谁为准？",
+      "answerability": "ANSWERABLE",
+      "expected_files": [
+        "httpx/_client.py",
+        "httpx/_urls.py"
+      ],
+      "expected_symbols": [
+        {
+          "path": "httpx/_client.py",
+          "name": "BaseClient.build_request"
+        },
+        {
+          "path": "httpx/_client.py",
+          "name": "BaseClient._merge_queryparams"
+        },
+        {
+          "path": "httpx/_urls.py",
+          "name": "QueryParams.merge"
+        }
+      ],
+      "expected_line_spans": [
+        {
+          "path": "httpx/_client.py",
+          "start": 364,
+          "end": 376
+        },
+        {
+          "path": "httpx/_client.py",
+          "start": 433,
+          "end": 441
+        },
+        {
+          "path": "httpx/_urls.py",
+          "start": 582,
+          "end": 591
+        }
+      ],
+      "key_facts": [
+        "build_request 调用 _merge_queryparams。",
+        "默认参数先构造为 QueryParams，随后用请求参数更新，同名键使用请求值。"
+      ]
+    },
+    {
+      "id": "httpx-03",
+      "repository_id": "httpx",
+      "commit_sha": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+      "category": "逻辑",
+      "question": "HTTPX 处理 301、302 与 303 重定向时，各自何时把原始方法改成 GET？",
+      "answerability": "ANSWERABLE",
+      "expected_files": [
+        "httpx/_client.py"
+      ],
+      "expected_symbols": [
+        {
+          "path": "httpx/_client.py",
+          "name": "BaseClient._redirect_method"
+        }
+      ],
+      "expected_line_spans": [
+        {
+          "path": "httpx/_client.py",
+          "start": 494,
+          "end": 515
+        }
+      ],
+      "key_facts": [
+        "303 和 302 转 GET，但 HEAD 保持。",
+        "301 只将 POST 改成 GET。"
+      ]
+    },
+    {
+      "id": "httpx-04",
+      "repository_id": "httpx",
+      "commit_sha": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+      "category": "逻辑",
+      "question": "HTTPX 跨域重定向时如何处理 Authorization 和 Host 头，有何例外？",
+      "answerability": "ANSWERABLE",
+      "expected_files": [
+        "httpx/_client.py"
+      ],
+      "expected_symbols": [
+        {
+          "path": "httpx/_client.py",
+          "name": "BaseClient._redirect_headers"
+        }
+      ],
+      "expected_line_spans": [
+        {
+          "path": "httpx/_client.py",
+          "start": 546,
+          "end": 562
+        }
+      ],
+      "key_facts": [
+        "非同源时移除 Authorization，直接 HTTP 到 HTTPS 的升级除外。",
+        "非同源时 Host 被更新为目标地址。"
+      ]
+    },
+    {
+      "id": "httpx-05",
+      "repository_id": "httpx",
+      "commit_sha": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+      "category": "定位",
+      "question": "HTTPX Response.raise_for_status 具体在哪种状态直接返回自身？出错时如何生成包含重定向地址的异常信息？",
+      "answerability": "ANSWERABLE",
+      "expected_files": [
+        "httpx/_models.py"
+      ],
+      "expected_symbols": [
+        {
+          "path": "httpx/_models.py",
+          "name": "Response.raise_for_status"
+        }
+      ],
+      "expected_line_spans": [
+        {
+          "path": "httpx/_models.py",
+          "start": 800,
+          "end": 829
+        }
+      ],
+      "key_facts": [
+        "需要已设置 request；2xx 时返回自身。",
+        "有跳转位置时消息包含 Location，最后抛 HTTPStatusError。"
+      ]
+    },
+    {
+      "id": "httpx-06",
+      "repository_id": "httpx",
+      "commit_sha": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+      "category": "定位",
+      "question": "HTTPX Timeout 的元组参数依次对应哪些阶段，两项元组如何填充 write 和 pool？",
+      "answerability": "ANSWERABLE",
+      "expected_files": [
+        "httpx/_config.py"
+      ],
+      "expected_symbols": [
+        {
+          "path": "httpx/_config.py",
+          "name": "Timeout.__init__"
+        }
+      ],
+      "expected_line_spans": [
+        {
+          "path": "httpx/_config.py",
+          "start": 104,
+          "end": 109
+        }
+      ],
+      "key_facts": [
+        "元组依次是 connect、read、write、pool。",
+        "没有第三、四项时 write 和 pool 均为 None。"
+      ]
+    },
+    {
+      "id": "httpx-07",
+      "repository_id": "httpx",
+      "commit_sha": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+      "category": "逻辑",
+      "question": "HTTPX 异步客户端没开 follow_redirects 时如何处理收到的跳转响应？",
+      "answerability": "ANSWERABLE",
+      "expected_files": [
+        "httpx/_client.py"
+      ],
+      "expected_symbols": [
+        {
+          "path": "httpx/_client.py",
+          "name": "AsyncClient._send_handling_redirects"
+        }
+      ],
+      "expected_line_spans": [
+        {
+          "path": "httpx/_client.py",
+          "start": 1698,
+          "end": 1712
+        }
+      ],
+      "key_facts": [
+        "构建后续请求并放到 response.next_request，返回当前响应。",
+        "开启 follow_redirects 时会读取当前响应再继续发送。"
+      ]
+    },
+    {
+      "id": "httpx-08",
+      "repository_id": "httpx",
+      "commit_sha": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+      "category": "跨文件",
+      "question": "HTTPX 如何解析相对 Location？重定向目的 URL 在哪里接入 urllib.parse.urljoin？",
+      "answerability": "ANSWERABLE",
+      "expected_files": [
+        "httpx/_client.py",
+        "httpx/_urls.py"
+      ],
+      "expected_symbols": [
+        {
+          "path": "httpx/_client.py",
+          "name": "BaseClient._redirect_url"
+        },
+        {
+          "path": "httpx/_urls.py",
+          "name": "URL.join"
+        }
+      ],
+      "expected_line_spans": [
+        {
+          "path": "httpx/_client.py",
+          "start": 533,
+          "end": 543
+        },
+        {
+          "path": "httpx/_urls.py",
+          "start": 354,
+          "end": 364
+        }
+      ],
+      "key_facts": [
+        "检测到相对 Location 时用 request.url.join。",
+        "URL.join 把两侧转换成 URL 字符串，通过 urllib.parse.urljoin 组合并包装成 URL。"
+      ]
+    },
+    {
+      "id": "httpx-09",
+      "repository_id": "httpx",
+      "commit_sha": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+      "category": "无答案",
+      "question": "HTTPX 的 QUIC / HTTP/3 连接池如何恢复 0-RTT 会话票据？",
+      "answerability": "UNANSWERABLE",
+      "expected_files": [],
+      "expected_symbols": [],
+      "expected_line_spans": [],
+      "key_facts": []
+    },
+    {
+      "id": "httpx-10",
+      "repository_id": "httpx",
+      "commit_sha": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+      "category": "无答案",
+      "question": "HTTPX 的内置浏览器服务如何执行 DOM 截图并将结果存入 S3？",
+      "answerability": "UNANSWERABLE",
+      "expected_files": [],
+      "expected_symbols": [],
+      "expected_line_spans": [],
+      "key_facts": []
+    }
+  ]
+}

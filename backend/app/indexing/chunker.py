@@ -1,7 +1,9 @@
 """Bounded search text, AST/line/UTF-8 fallbacks and exact displayed source spans."""
 
+from bisect import bisect_right
 from dataclasses import dataclass, field
 from functools import lru_cache
+from itertools import accumulate
 from typing import Any
 
 import tiktoken
@@ -52,6 +54,42 @@ def spans(rows: list[int]) -> list[list[int]]:
             result[-1][1] = row
         else:
             result.append([row, row])
+    return result
+
+
+def fixed_chunks(source: bytes, maximum: int, overlap: int) -> list[Chunk]:
+    """Split by a fixed token stride, retaining UTF-8 and source line boundaries."""
+    if not 0 <= overlap < maximum:
+        raise ValueError("Invalid fixed window budget")
+    text = source.decode("utf-8")
+    codec = encoding()
+    tokens = codec.encode(text, disallowed_special=())
+    offsets = [0, *accumulate(len(codec.decode_single_token_bytes(token)) for token in tokens)]
+    line_offsets = [0, *accumulate(len(line.encode()) for line in source_lines(text))]
+    result = []
+    for start in range(0, len(tokens), maximum - overlap):
+        stop = min(start + maximum, len(tokens))
+        left, right = offsets[start], offsets[stop]
+        # Move inward if a token boundary slices through a multibyte character.
+        while left < right and source[left] & 0xC0 == 0x80:
+            left += 1
+        while right < len(source) and right > left and source[right] & 0xC0 == 0x80:
+            right -= 1
+        content = source[left:right].decode("utf-8")
+        if content.strip():
+            result.append(
+                Chunk(
+                    "fixed_window",
+                    content,
+                    content,
+                    count_tokens(content),
+                    [[bisect_right(line_offsets, left), bisect_right(line_offsets, right - 1)]],
+                    None,
+                    {"token_counter": "cl100k_base_v1", "start_byte": left, "end_byte": right},
+                )
+            )
+        if stop == len(tokens):
+            break
     return result
 
 

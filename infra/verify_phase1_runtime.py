@@ -48,7 +48,8 @@ def wait_job(job_id):
 
 
 def main():
-    result = call("POST", "/repositories", {"git_url": "https://github.com/pallets/markupsafe"})
+    url = "https://github.com/pallets/markupsafe"
+    result = call("POST", "/repositories", {"git_url": url, "parse_only": True})
     assert not result["reused"], "Smoke requires this repository not to have been imported already"
     rid, bid, vid = result["repository_id"], result["build_id"], result["version_id"]
     try:
@@ -56,7 +57,7 @@ def main():
         same = call(
             "POST",
             "/repositories",
-            {"git_url": "https://github.com/pallets/markupsafe", "ref": result["commit_sha"]},
+            {"git_url": url, "ref": result["commit_sha"], "parse_only": True},
         )
         assert same["reused"] and same["build_id"] == bid
         versions = call("GET", f"/repositories/{rid}/versions")
@@ -73,7 +74,9 @@ def main():
         repo_map = call("GET", f"/repositories/{rid}/repo-map?build_id={bid}")
         assert repo_map["symbols"] and repo_map["kind"] == "static"
         evaluation = call(
-            "POST", f"/repositories/{rid}/versions/{vid}/reindex", {"purpose": "EVALUATION"}
+            "POST",
+            f"/repositories/{rid}/versions/{vid}/reindex",
+            {"purpose": "EVALUATION", "parse_only": True},
         )
         wait_job(evaluation["job_id"])
         versions = call("GET", f"/repositories/{rid}/versions")

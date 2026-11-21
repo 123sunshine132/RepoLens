@@ -91,12 +91,14 @@ class IndexJob(Identity, Created, Base):
         Index("ix_job_dispatch", "status", "enqueued_at", "last_dispatch_at", "created_at"),
         Index("ix_job_heartbeat", "status", "heartbeat_at"),
         CheckConstraint("progress BETWEEN 0 AND 100"),
+        CheckConstraint("kind IN ('PARSE_ONLY', 'FULL', 'VECTOR_ONLY')", name="ck_index_job_kind"),
     )
     build_id: Mapped[UUID] = mapped_column(ForeignKey("index_builds.id", ondelete="CASCADE"))
     celery_task_id: Mapped[str | None]
     worker_id: Mapped[str | None]
     status: Mapped[str] = mapped_column(default="QUEUED")
     stage: Mapped[str] = mapped_column(default="CLONING")
+    kind: Mapped[str] = mapped_column(default="PARSE_ONLY", server_default="PARSE_ONLY")
     progress: Mapped[int] = mapped_column(default=0)
     total_files: Mapped[int] = mapped_column(default=0)
     processed_files: Mapped[int] = mapped_column(default=0)

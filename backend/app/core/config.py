@@ -1,5 +1,6 @@
 from functools import lru_cache
 from pathlib import Path
+from typing import Annotated
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -36,7 +37,26 @@ class Settings(BaseSettings):
     header_reserved_tokens: int = 200
     code_chunk_overlap_tokens: int = 100
     embedding_model: str = "Qwen/Qwen3-Embedding-0.6B"
-    embedding_dim: int = 1024
+    embedding_dim: Annotated[int, Field(gt=0)] = 1024
+    embedding_base_url: str = ""
+    embedding_api_key: str = ""
+    embedding_batch_size: Annotated[int, Field(gt=0)] = 32
+    embedding_timeout: Annotated[float, Field(gt=0)] = 60
+
+    llm_base_url: str = ""
+    llm_api_key: str = ""
+    llm_model: str = ""
+    llm_timeout: Annotated[float, Field(gt=0)] = 60
+    reranker_enabled: bool = True
+    reranker_base_url: str = ""
+    reranker_api_key: str = ""
+    reranker_model: str = "Qwen/Qwen3-Reranker-0.6B"
+    reranker_timeout: Annotated[float, Field(gt=0)] = 60
+
+    dense_top_k: Annotated[int, Field(gt=0)] = 30
+    bm25_top_k: Annotated[int, Field(gt=0)] = 30
+    fusion_top_k: Annotated[int, Field(gt=0)] = 20
+    reranker_top_n: Annotated[int, Field(gt=0)] = 10
 
     # PostgreSQL
     database_url: str = "postgresql+asyncpg://repolens:repolens@localhost:5432/repolens"

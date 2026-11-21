@@ -1,0 +1,3534 @@
+{
+  "timestamp": "2026-11-20T04:06:44.120632+00:00",
+  "project_head": "3baf6048d3ea2ba0b4f5885c3e68b6ad8b16bc42",
+  "reranker_model": "qwen3-rerank",
+  "tokenizer_version": "repolens_identifiers_v2",
+  "answerable_count": 16,
+  "unanswerable_count": 4,
+  "averages": {
+    "G0": {
+      "file_recall_at_10": 0.875,
+      "symbol_recall_at_10": 0.8125,
+      "span_recall_at_10": 0.8125,
+      "mrr_at_10": 0.221007
+    },
+    "G1": {
+      "file_recall_at_10": 0.9375,
+      "symbol_recall_at_10": 0.791667,
+      "span_recall_at_10": 0.791667,
+      "mrr_at_10": 0.579241
+    },
+    "G2": {
+      "file_recall_at_10": 1,
+      "symbol_recall_at_10": 0.9375,
+      "span_recall_at_10": 0.9375,
+      "mrr_at_10": 0.864583
+    }
+  },
+  "repositories": [
+    {
+      "name": "typer",
+      "commit_sha": "38cbb1f4784f116cfc77c0fff7ecd3cad8aa2275",
+      "builds": [
+        {
+          "version_id": "849f17f6-0b06-459b-98ab-128e1f4a1482",
+          "build_no": 5,
+          "purpose": "EVALUATION",
+          "status": "READY",
+          "parser_version": "v1.3-phase1",
+          "chunk_strategy": "ast",
+          "qdrant_collection": "repolens_build_8afa7cd9ce19487ebca2d8e3153c7b58",
+          "embedding_model": "text-embedding-v4",
+          "embedding_dim": 1024,
+          "sparse_config": {
+            "b": 0.75,
+            "k": 1.2,
+            "model": "Qdrant/bm25",
+            "avg_len": 107.31200334588038,
+            "tokenizer_version": "repolens_identifiers_v2"
+          },
+          "error_message": null,
+          "ready_at": "2026-11-20T04:05:13.683601+00:00",
+          "id": "8afa7cd9-ce19-487e-bca2-d8e3153c7b58",
+          "created_at": "2026-11-20T04:00:47.597239+00:00"
+        },
+        {
+          "version_id": "849f17f6-0b06-459b-98ab-128e1f4a1482",
+          "build_no": 4,
+          "purpose": "EVALUATION",
+          "status": "READY",
+          "parser_version": "v1.3-phase1",
+          "chunk_strategy": "fixed",
+          "qdrant_collection": "repolens_build_5cfd5d45d7294112bc583582c5bbdcc6",
+          "embedding_model": "text-embedding-v4",
+          "embedding_dim": 1024,
+          "sparse_config": {
+            "b": 0.75,
+            "k": 1.2,
+            "model": "Qdrant/bm25",
+            "avg_len": 234.31009957325747,
+            "tokenizer_version": "repolens_identifiers_v2"
+          },
+          "error_message": null,
+          "ready_at": "2026-11-20T04:04:54.815644+00:00",
+          "id": "5cfd5d45-d729-4112-bc58-3582c5bbdcc6",
+          "created_at": "2026-11-20T04:00:46.856599+00:00"
+        }
+      ],
+      "active_build_id_before": null,
+      "active_build_id_after": null,
+      "cases": [
+        {
+          "id": "typer-01",
+          "answerability": "ANSWERABLE",
+          "groups": {
+            "G0": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "docs/tutorial/testing.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      152,
+                      214
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "docs/tutorial/subcommands/callback-override.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      98
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "docs_src/commands/callback/tutorial003.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      22
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 0.25
+              }
+            },
+            "G1": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "typer/main.py",
+                  "qualified_name": "typer.main.Typer.callback.decorator",
+                  "source_spans": [
+                    [
+                      206,
+                      225
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "docs_src/commands/callback/tutorial004.py",
+                  "qualified_name": "docs_src.commands.callback.tutorial004",
+                  "source_spans": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      3,
+                      3
+                    ],
+                    [
+                      6,
+                      7
+                    ],
+                    [
+                      17,
+                      18
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "docs_src/commands/context/tutorial001.py",
+                  "qualified_name": "docs_src.commands.context.tutorial001.main",
+                  "source_spans": [
+                    [
+                      16,
+                      21
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 0,
+                "span_recall_at_10": 0,
+                "mrr_at_10": 0.0
+              }
+            },
+            "G2": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 30,
+                "fused": 20,
+                "reranked": 10
+              },
+              "top_hits": [
+                {
+                  "path": "typer/main.py",
+                  "qualified_name": "typer.main.Typer.callback.decorator",
+                  "source_spans": [
+                    [
+                      206,
+                      225
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "typer/main.py",
+                  "qualified_name": "typer.main.Typer.callback",
+                  "source_spans": [
+                    [
+                      185,
+                      227
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "docs_src/commands/callback/tutorial002.py",
+                  "qualified_name": "docs_src.commands.callback.tutorial002",
+                  "source_spans": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      4,
+                      4
+                    ],
+                    [
+                      8,
+                      8
+                    ],
+                    [
+                      11,
+                      12
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 0,
+                "span_recall_at_10": 0,
+                "mrr_at_10": 0.0
+              }
+            }
+          }
+        },
+        {
+          "id": "typer-02",
+          "answerability": "ANSWERABLE",
+          "groups": {
+            "G0": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "docs/tutorial/using-click.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      135
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "typer/main.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      442,
+                      604
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "docs/tutorial/commands/index.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      165,
+                      309
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 0.16666666666666666
+              }
+            },
+            "G1": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "typer/main.py",
+                  "qualified_name": "typer.main.get_command",
+                  "source_spans": [
+                    [
+                      352,
+                      387
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "typer/cli.py",
+                  "qualified_name": "typer.cli.TyperCLIGroup.get_command",
+                  "source_spans": [
+                    [
+                      69,
+                      71
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "docs_src/using_click/tutorial004.py",
+                  "qualified_name": "docs_src.using_click.tutorial004",
+                  "source_spans": [
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      5,
+                      6
+                    ],
+                    [
+                      10,
+                      11
+                    ],
+                    [
+                      15,
+                      16
+                    ],
+                    [
+                      20,
+                      20
+                    ],
+                    [
+                      23,
+                      24
+                    ],
+                    [
+                      31,
+                      31
+                    ],
+                    [
+                      33,
+                      33
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 1.0
+              }
+            },
+            "G2": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 30,
+                "fused": 20,
+                "reranked": 10
+              },
+              "top_hits": [
+                {
+                  "path": "typer/main.py",
+                  "qualified_name": "typer.main.get_command",
+                  "source_spans": [
+                    [
+                      352,
+                      387
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "docs/tutorial/commands/index.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      286,
+                      309
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "docs/tutorial/using-click.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      106
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 1.0
+              }
+            }
+          }
+        },
+        {
+          "id": "typer-03",
+          "answerability": "ANSWERABLE",
+          "groups": {
+            "G0": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "typer/main.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      442,
+                      604
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "docs/tutorial/subcommands/callback-override.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      98
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "docs/tutorial/subcommands/name-and-help.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      188,
+                      388
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 1.0
+              }
+            },
+            "G1": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "typer/main.py",
+                  "qualified_name": "typer.main.get_group_from_info",
+                  "source_spans": [
+                    [
+                      470,
+                      542
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "docs/tutorial/subcommands/name-and-help.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      450,
+                      459
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "docs/tutorial/commands/callback.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      144,
+                      185
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 1.0
+              }
+            },
+            "G2": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 30,
+                "fused": 20,
+                "reranked": 10
+              },
+              "top_hits": [
+                {
+                  "path": "typer/main.py",
+                  "qualified_name": "typer.main.get_group_from_info",
+                  "source_spans": [
+                    [
+                      470,
+                      542
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "typer/main.py",
+                  "qualified_name": "typer.main.get_group",
+                  "source_spans": [
+                    [
+                      343,
+                      349
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "typer/main.py",
+                  "qualified_name": "typer.main",
+                  "source_spans": [
+                    [
+                      1,
+                      15
+                    ],
+                    [
+                      17,
+                      17
+                    ],
+                    [
+                      19,
+                      49
+                    ],
+                    [
+                      62,
+                      63
+                    ],
+                    [
+                      66,
+                      68
+                    ],
+                    [
+                      121,
+                      121
+                    ],
+                    [
+                      128,
+                      128
+                    ],
+                    [
+                      343,
+                      343
+                    ],
+                    [
+                      352,
+                      352
+                    ],
+                    [
+                      390,
+                      391
+                    ],
+                    [
+                      435,
+                      435
+                    ],
+                    [
+                      470,
+                      475
+                    ],
+                    [
+                      545,
+                      545
+                    ],
+                    [
+                      549,
+                      551
+                    ],
+                    [
+                      568,
+                      573
+                    ],
+                    [
+                      613,
+                      613
+                    ],
+                    [
+                      622,
+                      622
+                    ],
+                    [
+                      628,
+                      628
+                    ],
+                    [
+                      641,
+                      643
+                    ],
+                    [
+                      652,
+                      654
+                    ],
+                    [
+                      670,
+                      677
+                    ],
+                    [
+                      704,
+                      706
+                    ],
+                    [
+                      797,
+                      799
+                    ],
+                    [
+                      803,
+                      809
+                    ],
+                    [
+                      966,
+                      970
+                    ],
+                    [
+                      1018,
+                      1020
+                    ],
+                    [
+                      1071,
+                      1071
+                    ],
+                    [
+                      1077,
+                      1077
+                    ],
+                    [
+                      1081,
+                      1081
+                    ],
+                    [
+                      1088,
+                      1088
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 1.0
+              }
+            }
+          }
+        },
+        {
+          "id": "typer-04",
+          "answerability": "ANSWERABLE",
+          "groups": {
+            "G0": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "docs/tutorial/commands/context.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      127
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "docs/tutorial/options/callback-and-context.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      145,
+                      211
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "docs/tutorial/options/callback-and-context.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      162
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 0,
+                "span_recall_at_10": 0,
+                "mrr_at_10": 0.0
+              }
+            },
+            "G1": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "docs/tutorial/options/callback-and-context.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      125,
+                      211
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "docs/tutorial/commands/context.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      127
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "typer/main.py",
+                  "qualified_name": "typer.main.get_param_callback.wrapper",
+                  "source_spans": [
+                    [
+                      1000,
+                      1012
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 0.16666666666666666
+              }
+            },
+            "G2": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 30,
+                "fused": 20,
+                "reranked": 10
+              },
+              "top_hits": [
+                {
+                  "path": "typer/main.py",
+                  "qualified_name": "typer.main.get_callback",
+                  "source_spans": [
+                    [
+                      670,
+                      701
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "typer/main.py",
+                  "qualified_name": "typer.main.get_callback.wrapper",
+                  "source_spans": [
+                    [
+                      689,
+                      698
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "typer/main.py",
+                  "qualified_name": "typer.main.get_param_callback",
+                  "source_spans": [
+                    [
+                      966,
+                      1015
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 1.0
+              }
+            }
+          }
+        },
+        {
+          "id": "typer-05",
+          "answerability": "ANSWERABLE",
+          "groups": {
+            "G0": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "docs/tutorial/multiple-values/options-with-multiple-values.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      93
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "docs/tutorial/arguments/optional.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      189,
+                      235
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "docs/tutorial/arguments/default.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      102
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 0,
+                "symbol_recall_at_10": 0,
+                "span_recall_at_10": 0,
+                "mrr_at_10": 0.0
+              }
+            },
+            "G1": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "docs/tutorial/multiple-values/options-with-multiple-values.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      93
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "docs/tutorial/parameter-types/number.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      145
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "docs/tutorial/arguments/optional.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      152,
+                      235
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 0,
+                "symbol_recall_at_10": 0,
+                "span_recall_at_10": 0,
+                "mrr_at_10": 0.0
+              }
+            },
+            "G2": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 30,
+                "fused": 20,
+                "reranked": 10
+              },
+              "top_hits": [
+                {
+                  "path": "typer/main.py",
+                  "qualified_name": "typer.main.get_click_param",
+                  "source_spans": [
+                    [
+                      803,
+                      875
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "typer/main.py",
+                  "qualified_name": "typer.main.get_click_param",
+                  "source_spans": [
+                    [
+                      876,
+                      963
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "typer/main.py",
+                  "qualified_name": "typer.main",
+                  "source_spans": [
+                    [
+                      1,
+                      15
+                    ],
+                    [
+                      17,
+                      17
+                    ],
+                    [
+                      19,
+                      49
+                    ],
+                    [
+                      62,
+                      63
+                    ],
+                    [
+                      66,
+                      68
+                    ],
+                    [
+                      121,
+                      121
+                    ],
+                    [
+                      128,
+                      128
+                    ],
+                    [
+                      343,
+                      343
+                    ],
+                    [
+                      352,
+                      352
+                    ],
+                    [
+                      390,
+                      391
+                    ],
+                    [
+                      435,
+                      435
+                    ],
+                    [
+                      470,
+                      475
+                    ],
+                    [
+                      545,
+                      545
+                    ],
+                    [
+                      549,
+                      551
+                    ],
+                    [
+                      568,
+                      573
+                    ],
+                    [
+                      613,
+                      613
+                    ],
+                    [
+                      622,
+                      622
+                    ],
+                    [
+                      628,
+                      628
+                    ],
+                    [
+                      641,
+                      643
+                    ],
+                    [
+                      652,
+                      654
+                    ],
+                    [
+                      670,
+                      677
+                    ],
+                    [
+                      704,
+                      706
+                    ],
+                    [
+                      797,
+                      799
+                    ],
+                    [
+                      803,
+                      809
+                    ],
+                    [
+                      966,
+                      970
+                    ],
+                    [
+                      1018,
+                      1020
+                    ],
+                    [
+                      1071,
+                      1071
+                    ],
+                    [
+                      1077,
+                      1077
+                    ],
+                    [
+                      1081,
+                      1081
+                    ],
+                    [
+                      1088,
+                      1088
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 1.0
+              }
+            }
+          }
+        },
+        {
+          "id": "typer-06",
+          "answerability": "ANSWERABLE",
+          "groups": {
+            "G0": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "tests/test_completion/test_completion_install.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      163,
+                      172
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "typer/_completion_shared.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      126,
+                      240
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "typer/_completion_shared.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      133
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 0.5,
+                "symbol_recall_at_10": 0.5,
+                "span_recall_at_10": 0.5,
+                "mrr_at_10": 0.3333333333333333
+              }
+            },
+            "G1": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "typer/_completion_shared.py",
+                  "qualified_name": "typer._completion_shared.get_completion_script",
+                  "source_spans": [
+                    [
+                      82,
+                      95
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "typer/_completion_shared.py",
+                  "qualified_name": "typer._completion_shared.install",
+                  "source_spans": [
+                    [
+                      206,
+                      240
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "typer/completion.py",
+                  "qualified_name": "typer.completion.show_callback",
+                  "source_spans": [
+                    [
+                      47,
+                      63
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 1.0
+              }
+            },
+            "G2": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 30,
+                "fused": 20,
+                "reranked": 10
+              },
+              "top_hits": [
+                {
+                  "path": "typer/completion.py",
+                  "qualified_name": "typer.completion.show_callback",
+                  "source_spans": [
+                    [
+                      47,
+                      63
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "typer/_completion_shared.py",
+                  "qualified_name": "typer._completion_shared.get_completion_script",
+                  "source_spans": [
+                    [
+                      82,
+                      95
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "typer/_completion_shared.py",
+                  "qualified_name": "typer._completion_shared.install",
+                  "source_spans": [
+                    [
+                      206,
+                      240
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 1.0
+              }
+            }
+          }
+        },
+        {
+          "id": "typer-07",
+          "answerability": "ANSWERABLE",
+          "groups": {
+            "G0": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "tests/test_completion/test_completion_install.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      163,
+                      172
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "typer/_completion_shared.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      126,
+                      240
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "tests/test_completion/test_completion.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      164
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 0.2
+              }
+            },
+            "G1": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "typer/completion.py",
+                  "qualified_name": "typer.completion.install_callback",
+                  "source_spans": [
+                    [
+                      35,
+                      44
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "typer/_completion_shared.py",
+                  "qualified_name": "typer._completion_shared.install_bash",
+                  "source_spans": [
+                    [
+                      98,
+                      121
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "typer/_completion_shared.py",
+                  "qualified_name": "typer._completion_shared.install",
+                  "source_spans": [
+                    [
+                      206,
+                      240
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 1.0
+              }
+            },
+            "G2": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 30,
+                "fused": 20,
+                "reranked": 10
+              },
+              "top_hits": [
+                {
+                  "path": "tests/test_completion/test_completion_install.py",
+                  "qualified_name": "tests.test_completion.test_completion_install.test_completion_install_bash",
+                  "source_spans": [
+                    [
+                      34,
+                      71
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "tests/test_completion/test_completion.py",
+                  "qualified_name": "tests.test_completion.test_completion.test_install_completion",
+                  "source_spans": [
+                    [
+                      27,
+                      50
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "typer/_completion_shared.py",
+                  "qualified_name": "typer._completion_shared.install_bash",
+                  "source_spans": [
+                    [
+                      98,
+                      121
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 0.3333333333333333
+              }
+            }
+          }
+        },
+        {
+          "id": "typer-08",
+          "answerability": "ANSWERABLE",
+          "groups": {
+            "G0": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "docs/tutorial/exceptions.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      185,
+                      262
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "docs/tutorial/exceptions.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      70,
+                      134
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "docs/tutorial/exceptions.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      76
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 0.1111111111111111
+              }
+            },
+            "G1": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "docs/tutorial/exceptions.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      184,
+                      235
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "docs_src/exceptions/tutorial004.py",
+                  "qualified_name": "docs_src.exceptions.tutorial004",
+                  "source_spans": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      3,
+                      3
+                    ],
+                    [
+                      6,
+                      7
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "docs/tutorial/exceptions.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      42,
+                      107
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 0,
+                "span_recall_at_10": 0,
+                "mrr_at_10": 0.0
+              }
+            },
+            "G2": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 30,
+                "fused": 20,
+                "reranked": 10
+              },
+              "top_hits": [
+                {
+                  "path": "typer/main.py",
+                  "qualified_name": "typer.main.except_hook",
+                  "source_spans": [
+                    [
+                      66,
+                      118
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "typer/main.py",
+                  "qualified_name": "typer.main.Typer.__call__",
+                  "source_spans": [
+                    [
+                      319,
+                      340
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "typer/models.py",
+                  "qualified_name": "typer.models.DeveloperExceptionConfig",
+                  "source_spans": [
+                    [
+                      523,
+                      530
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 0.5
+              }
+            }
+          }
+        },
+        {
+          "id": "typer-09",
+          "answerability": "UNANSWERABLE",
+          "groups": {
+            "G0": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "tests/test_completion/test_completion_install.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      163,
+                      172
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "typer/_completion_shared.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      126,
+                      240
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "docs/tutorial/options-autocompletion.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      129,
+                      283
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ]
+            },
+            "G1": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "typer/_completion_classes.py",
+                  "qualified_name": "typer._completion_classes.completion_init",
+                  "source_spans": [
+                    [
+                      196,
+                      203
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "typer/_completion_classes.py",
+                  "qualified_name": "typer._completion_classes.FishComplete.get_completion_args",
+                  "source_spans": [
+                    [
+                      132,
+                      141
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "typer/_completion_shared.py",
+                  "qualified_name": "typer._completion_shared.get_completion_script",
+                  "source_spans": [
+                    [
+                      82,
+                      95
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ]
+            },
+            "G2": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 30,
+                "fused": 20,
+                "reranked": 10
+              },
+              "top_hits": [
+                {
+                  "path": "typer/_completion_shared.py",
+                  "qualified_name": "typer._completion_shared.install",
+                  "source_spans": [
+                    [
+                      206,
+                      240
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "typer/_completion_classes.py",
+                  "qualified_name": "typer._completion_classes",
+                  "source_spans": [
+                    [
+                      1,
+                      5
+                    ],
+                    [
+                      7,
+                      9
+                    ],
+                    [
+                      11,
+                      17
+                    ],
+                    [
+                      25,
+                      25
+                    ],
+                    [
+                      34,
+                      34
+                    ],
+                    [
+                      70,
+                      70
+                    ],
+                    [
+                      121,
+                      121
+                    ],
+                    [
+                      174,
+                      174
+                    ],
+                    [
+                      196,
+                      196
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "typer/core.py",
+                  "qualified_name": "typer.core.TyperCommand._main_shell_completion",
+                  "source_spans": [
+                    [
+                      658,
+                      666
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "typer-10",
+          "answerability": "UNANSWERABLE",
+          "groups": {
+            "G0": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "docs/about/index.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      3
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "docs/tutorial/commands/index.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      175
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "docs/tutorial/subcommands/index.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      41
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ]
+            },
+            "G1": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "docs/tutorial/subcommands/index.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      41
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "docs/tutorial/commands/index.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      148
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "docs/tutorial/terminating.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      120
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ]
+            },
+            "G2": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 30,
+                "fused": 20,
+                "reranked": 10
+              },
+              "top_hits": [
+                {
+                  "path": "typer/cli.py",
+                  "qualified_name": "typer.cli.TyperCLIGroup.invoke",
+                  "source_spans": [
+                    [
+                      73,
+                      75
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "tests/assets/cli/extended_app_cli.py",
+                  "qualified_name": "tests.assets.cli.extended_app_cli",
+                  "source_spans": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      3,
+                      3
+                    ],
+                    [
+                      6,
+                      7
+                    ],
+                    [
+                      11,
+                      12
+                    ],
+                    [
+                      15,
+                      16
+                    ],
+                    [
+                      20,
+                      21
+                    ],
+                    [
+                      25,
+                      26
+                    ],
+                    [
+                      29,
+                      30
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "tests/assets/cli/multi_app_cli.py",
+                  "qualified_name": "tests.assets.cli.multi_app_cli",
+                  "source_spans": [
+                    [
+                      1,
+                      1
+                    ],
+                    [
+                      3,
+                      3
+                    ],
+                    [
+                      6,
+                      7
+                    ],
+                    [
+                      11,
+                      12
+                    ],
+                    [
+                      16,
+                      17
+                    ],
+                    [
+                      20,
+                      21
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "httpx",
+      "commit_sha": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+      "builds": [
+        {
+          "version_id": "413c0266-44a5-4f51-98c0-5012bbe9a0f6",
+          "build_no": 5,
+          "purpose": "EVALUATION",
+          "status": "READY",
+          "parser_version": "v1.3-phase1",
+          "chunk_strategy": "ast",
+          "qdrant_collection": "repolens_build_6ad10fe2aa79402a9651844d39fa80bb",
+          "embedding_model": "text-embedding-v4",
+          "embedding_dim": 1024,
+          "sparse_config": {
+            "b": 0.75,
+            "k": 1.2,
+            "model": "Qdrant/bm25",
+            "avg_len": 126.37753623188406,
+            "tokenizer_version": "repolens_identifiers_v2"
+          },
+          "error_message": null,
+          "ready_at": "2026-11-20T04:06:26.622735+00:00",
+          "id": "6ad10fe2-aa79-402a-9651-844d39fa80bb",
+          "created_at": "2026-11-20T04:00:54.707469+00:00"
+        },
+        {
+          "version_id": "413c0266-44a5-4f51-98c0-5012bbe9a0f6",
+          "build_no": 4,
+          "purpose": "EVALUATION",
+          "status": "READY",
+          "parser_version": "v1.3-phase1",
+          "chunk_strategy": "fixed",
+          "qdrant_collection": "repolens_build_c0813545282f4cc796ca395908f364f1",
+          "embedding_model": "text-embedding-v4",
+          "embedding_dim": 1024,
+          "sparse_config": {
+            "b": 0.75,
+            "k": 1.2,
+            "model": "Qdrant/bm25",
+            "avg_len": 555.6067961165048,
+            "tokenizer_version": "repolens_identifiers_v2"
+          },
+          "error_message": null,
+          "ready_at": "2026-11-20T04:01:36.912531+00:00",
+          "id": "c0813545-282f-4cc7-96ca-395908f364f1",
+          "created_at": "2026-11-20T04:00:54.670685+00:00"
+        }
+      ],
+      "active_build_id_before": null,
+      "active_build_id_after": null,
+      "cases": [
+        {
+          "id": "httpx-01",
+          "answerability": "ANSWERABLE",
+          "groups": {
+            "G0": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "tests/client/test_properties.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      68
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "docs/advanced/clients.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      155
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "docs/advanced/transports.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      141,
+                      304
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 0.1
+              }
+            },
+            "G1": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "httpx/_client.py",
+                  "qualified_name": "httpx._client.BaseClient._merge_url",
+                  "source_spans": [
+                    [
+                      391,
+                      411
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "httpx/_client.py",
+                  "qualified_name": "httpx._client.BaseClient._enforce_trailing_slash",
+                  "source_spans": [
+                    [
+                      234,
+                      237
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "tests/client/test_client.py",
+                  "qualified_name": "tests.client.test_client.test_merge_relative_url_with_path",
+                  "source_spans": [
+                    [
+                      204,
+                      207
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 1.0
+              }
+            },
+            "G2": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 30,
+                "fused": 20,
+                "reranked": 10
+              },
+              "top_hits": [
+                {
+                  "path": "httpx/_client.py",
+                  "qualified_name": "httpx._client.BaseClient._merge_url",
+                  "source_spans": [
+                    [
+                      391,
+                      411
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "tests/client/test_client.py",
+                  "qualified_name": "tests.client.test_client.test_merge_relative_url_with_encoded_slashes",
+                  "source_spans": [
+                    [
+                      222,
+                      229
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "tests/client/test_client.py",
+                  "qualified_name": "tests.client.test_client.test_merge_relative_url_with_dotted_path",
+                  "source_spans": [
+                    [
+                      210,
+                      213
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 1.0
+              }
+            }
+          }
+        },
+        {
+          "id": "httpx-02",
+          "answerability": "ANSWERABLE",
+          "groups": {
+            "G0": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "tests/models/test_queryparams.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      136
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "httpx/_urls.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      541,
+                      641
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "httpx/_urls.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      414,
+                      554
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 0.5
+              }
+            },
+            "G1": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "tests/models/test_queryparams.py",
+                  "qualified_name": "tests.models.test_queryparams.test_queryparam_merge",
+                  "source_spans": [
+                    [
+                      120,
+                      125
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "httpx/_client.py",
+                  "qualified_name": "httpx._client.BaseClient._merge_queryparams",
+                  "source_spans": [
+                    [
+                      433,
+                      443
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "httpx/_urls.py",
+                  "qualified_name": "httpx._urls.QueryParams.merge",
+                  "source_spans": [
+                    [
+                      582,
+                      598
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 0.6666666666666666,
+                "span_recall_at_10": 0.6666666666666666,
+                "mrr_at_10": 0.5
+              }
+            },
+            "G2": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 30,
+                "fused": 20,
+                "reranked": 10
+              },
+              "top_hits": [
+                {
+                  "path": "httpx/_client.py",
+                  "qualified_name": "httpx._client.BaseClient.build_request",
+                  "source_spans": [
+                    [
+                      340,
+                      389
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "httpx/_client.py",
+                  "qualified_name": "httpx._client.BaseClient._merge_queryparams",
+                  "source_spans": [
+                    [
+                      433,
+                      443
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "httpx/_client.py",
+                  "qualified_name": "httpx._client.AsyncClient.request",
+                  "source_spans": [
+                    [
+                      1485,
+                      1540
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 1.0
+              }
+            }
+          }
+        },
+        {
+          "id": "httpx-03",
+          "answerability": "ANSWERABLE",
+          "groups": {
+            "G0": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "tests/client/test_redirects.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      128,
+                      265
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "tests/client/test_redirects.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      141
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "tests/client/test_redirects.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      253,
+                      384
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 0.125
+              }
+            },
+            "G1": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "httpx/_client.py",
+                  "qualified_name": "httpx._client.BaseClient._redirect_method",
+                  "source_spans": [
+                    [
+                      494,
+                      515
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "tests/client/test_redirects.py",
+                  "qualified_name": "tests.client.test_redirects.test_redirect_303",
+                  "source_spans": [
+                    [
+                      132,
+                      137
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "httpx/_models.py",
+                  "qualified_name": "httpx._models.Response.has_redirect_location",
+                  "source_spans": [
+                    [
+                      771,
+                      792
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 1.0
+              }
+            },
+            "G2": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 30,
+                "fused": 20,
+                "reranked": 10
+              },
+              "top_hits": [
+                {
+                  "path": "httpx/_client.py",
+                  "qualified_name": "httpx._client.BaseClient._redirect_method",
+                  "source_spans": [
+                    [
+                      494,
+                      515
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "httpx/_models.py",
+                  "qualified_name": "httpx._models.Response.has_redirect_location",
+                  "source_spans": [
+                    [
+                      771,
+                      792
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "httpx/_client.py",
+                  "qualified_name": "httpx._client.BaseClient._redirect_stream",
+                  "source_spans": [
+                    [
+                      573,
+                      582
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 1.0
+              }
+            }
+          }
+        },
+        {
+          "id": "httpx-04",
+          "answerability": "ANSWERABLE",
+          "groups": {
+            "G0": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "tests/client/test_redirects.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      253,
+                      384
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "tests/client/test_redirects.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      141
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "tests/client/test_redirects.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      128,
+                      265
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 0.16666666666666666
+              }
+            },
+            "G1": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "tests/client/test_redirects.py",
+                  "qualified_name": "tests.client.test_redirects.test_cross_domain_redirect_with_auth_header",
+                  "source_spans": [
+                    [
+                      266,
+                      272
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "tests/client/test_redirects.py",
+                  "qualified_name": "tests.client.test_redirects.test_cross_domain_https_redirect_with_auth_header",
+                  "source_spans": [
+                    [
+                      275,
+                      281
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "tests/client/test_redirects.py",
+                  "qualified_name": "tests.client.test_redirects.test_cross_domain_redirect_with_auth",
+                  "source_spans": [
+                    [
+                      284,
+                      289
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 0.14285714285714285
+              }
+            },
+            "G2": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 30,
+                "fused": 20,
+                "reranked": 10
+              },
+              "top_hits": [
+                {
+                  "path": "httpx/_client.py",
+                  "qualified_name": "httpx._client.BaseClient._redirect_headers",
+                  "source_spans": [
+                    [
+                      546,
+                      571
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "tests/client/test_event_hooks.py",
+                  "qualified_name": "tests.client.test_event_hooks.test_event_hooks_with_redirect",
+                  "source_spans": [
+                    [
+                      118,
+                      171
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "tests/client/test_redirects.py",
+                  "qualified_name": "tests.client.test_redirects.test_cross_domain_redirect_with_auth_header",
+                  "source_spans": [
+                    [
+                      266,
+                      272
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 1.0
+              }
+            }
+          }
+        },
+        {
+          "id": "httpx-05",
+          "answerability": "ANSWERABLE",
+          "groups": {
+            "G0": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "docs/quickstart.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      488,
+                      544
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "httpx/_status_codes.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      129,
+                      162
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "httpx/_exceptions.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      265
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 0.1111111111111111
+              }
+            },
+            "G1": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "httpx/_models.py",
+                  "qualified_name": "httpx._models.Response.raise_for_status",
+                  "source_spans": [
+                    [
+                      794,
+                      829
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "httpx/_exceptions.py",
+                  "qualified_name": "httpx._exceptions.TooManyRedirects",
+                  "source_spans": [
+                    [
+                      249,
+                      252
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "httpx/_exceptions.py",
+                  "qualified_name": "httpx._exceptions.HTTPStatusError",
+                  "source_spans": [
+                    [
+                      258,
+                      263
+                    ],
+                    [
+                      265,
+                      265
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 1.0
+              }
+            },
+            "G2": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 30,
+                "fused": 20,
+                "reranked": 10
+              },
+              "top_hits": [
+                {
+                  "path": "httpx/_models.py",
+                  "qualified_name": "httpx._models.Response.raise_for_status",
+                  "source_spans": [
+                    [
+                      794,
+                      829
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "tests/models/test_responses.py",
+                  "qualified_name": "tests.models.test_responses.test_raise_for_status",
+                  "source_spans": [
+                    [
+                      91,
+                      146
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "docs/quickstart.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      404,
+                      543
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 1.0
+              }
+            }
+          }
+        },
+        {
+          "id": "httpx-06",
+          "answerability": "ANSWERABLE",
+          "groups": {
+            "G0": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "docs/advanced/timeouts.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      71
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "tests/test_timeouts.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      55
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": ".github/PULL_REQUEST_TEMPLATE.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      12
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 0.1111111111111111
+              }
+            },
+            "G1": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "httpx/_config.py",
+                  "qualified_name": "httpx._config.Timeout.__repr__",
+                  "source_spans": [
+                    [
+                      149,
+                      156
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "httpx/_exceptions.py",
+                  "qualified_name": "httpx._exceptions.WriteTimeout",
+                  "source_spans": [
+                    [
+                      152,
+                      155
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "docs/advanced/timeouts.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      71
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 0.125
+              }
+            },
+            "G2": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 30,
+                "fused": 20,
+                "reranked": 10
+              },
+              "top_hits": [
+                {
+                  "path": "httpx/_config.py",
+                  "qualified_name": "httpx._config.Timeout.__init__",
+                  "source_spans": [
+                    [
+                      86,
+                      130
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "httpx/_config.py",
+                  "qualified_name": "httpx._config.Timeout.__repr__",
+                  "source_spans": [
+                    [
+                      149,
+                      156
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "httpx/_config.py",
+                  "qualified_name": "httpx._config.Timeout",
+                  "source_spans": [
+                    [
+                      72,
+                      84
+                    ],
+                    [
+                      86,
+                      94
+                    ],
+                    [
+                      132,
+                      132
+                    ],
+                    [
+                      140,
+                      140
+                    ],
+                    [
+                      149,
+                      149
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 1.0
+              }
+            }
+          }
+        },
+        {
+          "id": "httpx-07",
+          "answerability": "ANSWERABLE",
+          "groups": {
+            "G0": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "tests/client/test_redirects.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      128,
+                      265
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "tests/client/test_redirects.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      253,
+                      384
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "tests/client/test_redirects.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      141
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 0.25
+              }
+            },
+            "G1": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "httpx/_client.py",
+                  "qualified_name": "httpx._client.AsyncClient._send_handling_redirects",
+                  "source_spans": [
+                    [
+                      1679,
+                      1715
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "httpx/_client.py",
+                  "qualified_name": "httpx._client.BaseClient._redirect_stream",
+                  "source_spans": [
+                    [
+                      573,
+                      582
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "httpx/_client.py",
+                  "qualified_name": "httpx._client.AsyncClient._send_handling_auth",
+                  "source_spans": [
+                    [
+                      1645,
+                      1677
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 1.0
+              }
+            },
+            "G2": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 30,
+                "fused": 20,
+                "reranked": 10
+              },
+              "top_hits": [
+                {
+                  "path": "httpx/_client.py",
+                  "qualified_name": "httpx._client.AsyncClient._send_handling_redirects",
+                  "source_spans": [
+                    [
+                      1679,
+                      1715
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "httpx/_client.py",
+                  "qualified_name": "httpx._client.AsyncClient._send_handling_auth",
+                  "source_spans": [
+                    [
+                      1645,
+                      1677
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "httpx/_client.py",
+                  "qualified_name": "httpx._client.Client._send_handling_redirects",
+                  "source_spans": [
+                    [
+                      964,
+                      999
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 1.0
+              }
+            }
+          }
+        },
+        {
+          "id": "httpx-08",
+          "answerability": "ANSWERABLE",
+          "groups": {
+            "G0": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "tests/models/test_url.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      531,
+                      660
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "tests/client/test_redirects.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      128,
+                      265
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "tests/models/test_whatwg.py",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      52
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 0.5,
+                "symbol_recall_at_10": 0.5,
+                "span_recall_at_10": 0.5,
+                "mrr_at_10": 0.1111111111111111
+              }
+            },
+            "G1": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "httpx/_client.py",
+                  "qualified_name": "httpx._client._is_https_redirect",
+                  "source_spans": [
+                    [
+                      62,
+                      74
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "httpx/_urlparse.py",
+                  "qualified_name": "httpx._urlparse.ParseResult.netloc",
+                  "source_spans": [
+                    [
+                      177,
+                      184
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "httpx/_client.py",
+                  "qualified_name": "httpx._client.BaseClient._redirect_url",
+                  "source_spans": [
+                    [
+                      517,
+                      544
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 0.3333333333333333
+              }
+            },
+            "G2": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 30,
+                "fused": 20,
+                "reranked": 10
+              },
+              "top_hits": [
+                {
+                  "path": "httpx/_client.py",
+                  "qualified_name": "httpx._client.BaseClient._redirect_url",
+                  "source_spans": [
+                    [
+                      517,
+                      544
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "httpx/_urls.py",
+                  "qualified_name": "httpx._urls.URL.join",
+                  "source_spans": [
+                    [
+                      354,
+                      366
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "httpx/_urlparse.py",
+                  "qualified_name": "httpx._urlparse.ParseResult",
+                  "source_spans": [
+                    [
+                      158,
+                      165
+                    ],
+                    [
+                      167,
+                      168
+                    ],
+                    [
+                      177,
+                      178
+                    ],
+                    [
+                      186,
+                      186
+                    ],
+                    [
+                      200,
+                      200
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ],
+              "metrics": {
+                "file_recall_at_10": 1,
+                "symbol_recall_at_10": 1,
+                "span_recall_at_10": 1,
+                "mrr_at_10": 1.0
+              }
+            }
+          }
+        },
+        {
+          "id": "httpx-09",
+          "answerability": "UNANSWERABLE",
+          "groups": {
+            "G0": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "docs/http2.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      68
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": ".github/CONTRIBUTING.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      149,
+                      236
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "docs/contributing.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      146,
+                      232
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ]
+            },
+            "G1": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "docs/http2.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      68
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "docs/contributing.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      210,
+                      232
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "docs/troubleshooting.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      63
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ]
+            },
+            "G2": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 30,
+                "fused": 20,
+                "reranked": 10
+              },
+              "top_hits": [
+                {
+                  "path": "docs/index.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      124
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "httpx/__version__.py",
+                  "qualified_name": "httpx.__version__",
+                  "source_spans": [
+                    [
+                      1,
+                      3
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "docs/third_party_packages.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      93
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "httpx-10",
+          "answerability": "UNANSWERABLE",
+          "groups": {
+            "G0": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "docs/third_party_packages.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      93
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "README.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      139
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "docs/index.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      150
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ]
+            },
+            "G1": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 0,
+                "fused": 0,
+                "reranked": 0
+              },
+              "top_hits": [
+                {
+                  "path": "docs/index.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      124
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "docs/contributing.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      210,
+                      232
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "README.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      115,
+                      147
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ]
+            },
+            "G2": {
+              "route_counts": {
+                "dense": 30,
+                "sparse": 30,
+                "fused": 20,
+                "reranked": 10
+              },
+              "top_hits": [
+                {
+                  "path": "docs/index.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      124
+                    ]
+                  ],
+                  "rank": 1
+                },
+                {
+                  "path": "docs/contributing.md",
+                  "qualified_name": null,
+                  "source_spans": [
+                    [
+                      1,
+                      137
+                    ]
+                  ],
+                  "rank": 2
+                },
+                {
+                  "path": "tests/test_main.py",
+                  "qualified_name": "tests.test_main.test_download",
+                  "source_spans": [
+                    [
+                      171,
+                      178
+                    ]
+                  ],
+                  "rank": 3
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

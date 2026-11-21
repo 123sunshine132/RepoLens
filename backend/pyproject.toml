@@ -20,6 +20,8 @@ dependencies = [
     "tree-sitter-python>=0.23,<0.26",
     "pathspec>=0.12",
     "tiktoken>=0.8",
+    "fastembed==0.9.1",
+    "langchain-openai>=1.0,<2",
 ]
 
 [project.optional-dependencies]

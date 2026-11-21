@@ -53,7 +53,8 @@ def assert_active(repo: Repository, build: IndexBuild, job: IndexJob, wid: str) 
 
 async def claim(job_id: UUID, wid: str) -> bool:
     async with locked_job(job_id) as (db, repo, _, build, job):
-        if repo.status != "ACTIVE" or job.status != "QUEUED" or build.status != "PENDING":
+        expected = "PARSED" if job.kind == "VECTOR_ONLY" else "PENDING"
+        if repo.status != "ACTIVE" or job.status != "QUEUED" or build.status != expected:
             return False
         stamp = now()
         claimed = await db.execute(
@@ -91,8 +92,6 @@ async def _finish(job_id: UUID, wid: str, *, parsed: bool = False) -> None:
     async with locked_job(job_id) as (db, repo, version, build, job):
         assert_active(repo, build, job, wid)
         if not parsed:
-            # Production vector verification is introduced in Phase 2.
-            # This function additionally checks the authoritative count, never a boolean stub.
             from sqlalchemy import func
 
             from app.db.models import CodeChunk
@@ -196,19 +195,23 @@ async def finish(job_id: UUID, wid: str, *, parsed: bool = False) -> None:
     try:
         await _finish(job_id, wid, parsed=parsed)
     except Fenced:
-        from worker.maintenance import delete_collection
-
-        async with get_session_factory()() as db:
-            collection = await db.scalar(
-                select(IndexBuild.qdrant_collection)
-                .join(IndexJob, IndexJob.build_id == IndexBuild.id)
-                .where(IndexJob.id == job_id, IndexBuild.status.in_(["FAILED", "CANCELLED"]))
-            )
-        if collection:
-            try:
-                await delete_collection(collection)
-            except Exception:
-                import structlog
-
-                structlog.get_logger(__name__).exception("deferred_collection_cleanup")
+        await cleanup_terminal_vectors(job_id)
         raise
+
+
+async def cleanup_terminal_vectors(job_id: UUID) -> None:
+    from worker.maintenance import delete_collection
+
+    async with get_session_factory()() as db:
+        collection = await db.scalar(
+            select(IndexBuild.qdrant_collection)
+            .join(IndexJob, IndexJob.build_id == IndexBuild.id)
+            .where(IndexJob.id == job_id, IndexBuild.status.in_(["FAILED", "CANCELLED"]))
+        )
+    if collection:
+        try:
+            await delete_collection(collection)
+        except Exception:
+            import structlog
+
+            structlog.get_logger(__name__).exception("deferred_collection_cleanup")

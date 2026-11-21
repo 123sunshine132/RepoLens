@@ -4,15 +4,15 @@ from typing import Any, Literal
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Query
-from pydantic import BaseModel
-from sqlalchemy import func, select
+from pydantic import BaseModel, model_validator
+from sqlalchemy import func, select, update
 from sqlalchemy.dialects.postgresql import insert
 
 from app.core.config import get_settings
 from app.core.exceptions import AppError
 from app.db.models import File, IndexBuild, IndexJob, Repository, RepositoryVersion, Symbol, now
 from app.db.session import get_session_factory
-from app.indexing.lifecycle import dispatch, locked_job
+from app.indexing.lifecycle import dispatch
 from app.ingestion.github_loader import normalize_url, resolve_ref, safe_path, source_lines
 
 router = APIRouter()
@@ -26,15 +26,24 @@ class ImportRequest(BaseModel):
     git_url: str
     ref: str | None = None
     force_reindex: bool = False
+    parse_only: bool = False
 
 
 class BuildRequest(BaseModel):
     purpose: Literal["SERVING", "EVALUATION"] = "SERVING"
-    chunk_strategy: Literal["ast"] = "ast"
+    chunk_strategy: Literal["ast", "fixed"] = "ast"
+    parse_only: bool = False
+
+    @model_validator(mode="after")
+    def fixed_for_evaluation(self) -> "BuildRequest":
+        if self.chunk_strategy == "fixed" and self.purpose != "EVALUATION":
+            raise ValueError("Fixed windows require an EVALUATION build.")
+        return self
 
 
-async def new_build(db, version: RepositoryVersion, purpose: str = "SERVING"):
+async def new_build(db, version: RepositoryVersion, options: BuildRequest | None = None):
     settings = get_settings()
+    options = options or BuildRequest()
     number = await db.scalar(
         select(func.coalesce(func.max(IndexBuild.build_no), 0)).where(
             IndexBuild.version_id == version.id
@@ -45,14 +54,17 @@ async def new_build(db, version: RepositoryVersion, purpose: str = "SERVING"):
         id=build_id,
         version_id=version.id,
         build_no=number + 1,
-        purpose=purpose,
+        purpose=options.purpose,
+        chunk_strategy=options.chunk_strategy,
         qdrant_collection=f"{settings.qdrant_collection_prefix}{build_id.hex}",
         embedding_model=settings.embedding_model,
         embedding_dim=settings.embedding_dim,
     )
     db.add(build)
     await db.flush()
-    job = IndexJob(id=uuid4(), build_id=build.id)
+    job = IndexJob(
+        id=uuid4(), build_id=build.id, kind="PARSE_ONLY" if options.parse_only else "FULL"
+    )
     db.add(job)
     await db.flush()
     return build, job
@@ -104,8 +116,9 @@ async def import_repository(body: ImportRequest):
                 .limit(1)
             )
         reused = build is not None
+        dispatch_needed = not reused
         if build is None:
-            build, job = await new_build(db, version)
+            build, job = await new_build(db, version, BuildRequest(parse_only=body.parse_only))
         else:
             job = await db.scalar(
                 select(IndexJob)
@@ -113,6 +126,12 @@ async def import_repository(body: ImportRequest):
                 .order_by(IndexJob.created_at.desc())
                 .limit(1)
             )
+            if build.status == "PARSED" and not body.parse_only and (
+                job is None or job.status not in {"QUEUED", "RUNNING"}
+            ):
+                job = IndexJob(id=uuid4(), build_id=build.id, kind="VECTOR_ONLY", stage="EMBEDDING")
+                db.add(job)
+                dispatch_needed = True
         output = {
             "repository_id": repo.id,
             "version_id": version.id,
@@ -122,7 +141,7 @@ async def import_repository(body: ImportRequest):
             "status": build.status,
             "reused": reused,
         }
-    if job and not reused:
+    if job and dispatch_needed:
         await dispatch(job.id)
     return output
 
@@ -178,7 +197,7 @@ async def reindex(repo_id: UUID, version_id: UUID, body: BuildRequest | None = N
             raise AppError("NOT_FOUND", "Repository version not found.", 404)
         if repo.status != "ACTIVE":
             raise AppError("REPOSITORY_DELETING", "Repository deletion is in progress.", 409)
-        build, job = await new_build(db, version, body.purpose if body else "SERVING")
+        build, job = await new_build(db, version, body)
         result = {"build_id": build.id, "job_id": job.id, "status": build.status}
     await dispatch(job.id)
     return result
@@ -199,22 +218,28 @@ async def job_status(job_id: UUID):
 
 @router.post("/repositories/{repo_id}/builds/{build_id}/cancel")
 async def cancel(repo_id: UUID, build_id: UUID):
-    async with get_session_factory()() as db:
-        job_id = await db.scalar(
-            select(IndexJob.id)
-            .join(IndexBuild)
-            .join(RepositoryVersion, RepositoryVersion.id == IndexBuild.version_id)
-            .where(RepositoryVersion.repository_id == repo_id, IndexBuild.id == build_id)
-            .order_by(IndexJob.created_at.desc())
-            .limit(1)
+    async with get_session_factory()() as db, db.begin():
+        repo = await db.get(Repository, repo_id, with_for_update=True)
+        if repo is None:
+            raise AppError("NOT_FOUND", "Build not found.", 404)
+        version = await db.scalar(
+            select(RepositoryVersion)
+            .join(IndexBuild, IndexBuild.version_id == RepositoryVersion.id)
+            .where(RepositoryVersion.repository_id == repo.id, IndexBuild.id == build_id)
+            .with_for_update(of=RepositoryVersion)
         )
-    if job_id is None:
-        raise AppError("NOT_FOUND", "Build not found.", 404)
-    async with locked_job(job_id) as (_, _, _, build, job):
+        if version is None:
+            raise AppError("NOT_FOUND", "Build not found.", 404)
+        build = await db.get(IndexBuild, build_id, with_for_update=True)
+        if build is None:
+            raise AppError("NOT_FOUND", "Build not found.", 404)
         if build.status in {"PENDING", "BUILDING", "PARSED"}:
             build.status = "CANCELLED"
-            if job.status in {"QUEUED", "RUNNING"}:
-                job.status, job.finished_at = "CANCELLED", now()
+            await db.execute(
+                update(IndexJob)
+                .where(IndexJob.build_id == build.id, IndexJob.status.in_(["QUEUED", "RUNNING"]))
+                .values(status="CANCELLED", finished_at=now())
+            )
     return {"build_id": build_id, "status": build.status}
 
 
