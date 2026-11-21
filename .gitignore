@@ -37,3 +37,6 @@ evaluation/cache/
 .DS_Store
 .vscode/
 .idea/
+
+# Local Practice & Study Notes
+practice/

@@ -1,0 +1,2166 @@
+{
+  "timestamp": "2026-11-21T17:23:38.709439+00:00",
+  "parser_version": "v1.3-phase3.5",
+  "evaluation_protocol": {
+    "primary_comparison": "Single /search call (top_k=10): G2_context_at_10 (baseline_context_pack[:10]) vs G3_context_at_10 (context_pack[:10]); identical reranked hits, identical ContextBuilder, strict <=10 item slice.",
+    "slot_budgeted_comparison": "Single /search call (top_k=6, max_context_chunks=10): G2_core6_at_10 (<=6 core) vs G3_core6_graph_at_10 (same 6 core + <=4 1-hop graph neighbors, strictly <=10).",
+    "full_pack_note": "G3_full_pack scores all items in the <=12-chunk / <=8000-token ContextPack and uses *_in_pack labels so it is never conflated with @10.",
+    "repomap_comparison": "Both global and personalized RepoMaps use identical token_budget=1500 and are scored strictly on file headers actually displayed in `rendered_map`.",
+    "edge_audit_protocol": "Stratified deterministic audit (seed=42, 25/repo) against locked git blobs with 3-way verdict (`CORRECT` / `INCORRECT` / `UNVERIFIED`) checking receiver class and AST inheritance chains."
+  },
+  "answerable_count": 16,
+  "cross_file_count": 4,
+  "overall": {
+    "G2_context_at_10": {
+      "file_recall_at_10": 1,
+      "symbol_recall_at_10": 0.9375,
+      "span_recall_at_10": 0.9375,
+      "mrr_at_10": 0.864583
+    },
+    "G3_context_at_10": {
+      "file_recall_at_10": 1,
+      "symbol_recall_at_10": 0.9375,
+      "span_recall_at_10": 0.9375,
+      "mrr_at_10": 0.864583
+    },
+    "G2_core6_at_10": {
+      "file_recall_at_10": 0.96875,
+      "symbol_recall_at_10": 0.90625,
+      "span_recall_at_10": 0.90625,
+      "mrr_at_10": 0.864583
+    },
+    "G3_core6_graph_at_10": {
+      "file_recall_at_10": 0.96875,
+      "symbol_recall_at_10": 0.96875,
+      "span_recall_at_10": 0.90625,
+      "mrr_at_10": 0.864583
+    },
+    "G3_full_pack": {
+      "file_recall_in_pack": 1,
+      "symbol_recall_in_pack": 1,
+      "span_recall_in_pack": 0.9375,
+      "mrr_in_pack": 0.864583,
+      "avg_chunks": 11.56,
+      "avg_tokens": 5279.3
+    },
+    "repomap_rendered_file_recall": {
+      "global": 0.625,
+      "personalized": 0.96875
+    }
+  },
+  "cross_file": {
+    "G2_context_at_10": {
+      "file_recall_at_10": 1,
+      "symbol_recall_at_10": 1,
+      "span_recall_at_10": 1,
+      "mrr_at_10": 0.833333
+    },
+    "G3_context_at_10": {
+      "file_recall_at_10": 1,
+      "symbol_recall_at_10": 1,
+      "span_recall_at_10": 1,
+      "mrr_at_10": 0.833333
+    },
+    "G2_core6_at_10": {
+      "file_recall_at_10": 0.875,
+      "symbol_recall_at_10": 0.875,
+      "span_recall_at_10": 0.875,
+      "mrr_at_10": 0.833333
+    },
+    "G3_core6_graph_at_10": {
+      "file_recall_at_10": 0.875,
+      "symbol_recall_at_10": 0.875,
+      "span_recall_at_10": 0.875,
+      "mrr_at_10": 0.833333
+    },
+    "G3_full_pack": {
+      "file_recall_in_pack": 1,
+      "symbol_recall_in_pack": 1,
+      "span_recall_in_pack": 1,
+      "mrr_in_pack": 0.833333,
+      "avg_chunks": 12,
+      "avg_tokens": 4729.5
+    },
+    "repomap_rendered_file_recall": {
+      "global": 0.5,
+      "personalized": 0.875
+    }
+  },
+  "overall_graph_audit": {
+    "overall": {
+      "correct": 47,
+      "incorrect": 0,
+      "unverified": 3,
+      "total": 50,
+      "verified_total": 47,
+      "precision_on_verified": 1.0,
+      "confirmed_rate": 0.94
+    },
+    "resolved_only": {
+      "correct": 39,
+      "incorrect": 0,
+      "unverified": 0,
+      "total": 39,
+      "verified_total": 39,
+      "precision_on_verified": 1.0,
+      "confirmed_rate": 1.0
+    },
+    "candidate_only": {
+      "correct": 8,
+      "incorrect": 0,
+      "unverified": 3,
+      "total": 11,
+      "verified_total": 8,
+      "precision_on_verified": 1.0,
+      "confirmed_rate": 0.7273
+    },
+    "by_method": {
+      "EXPLICIT_IMPORT": {
+        "correct": 12,
+        "incorrect": 0,
+        "unverified": 0,
+        "total": 12,
+        "verified_total": 12,
+        "precision_on_verified": 1.0,
+        "confirmed_rate": 1.0
+      },
+      "INHERITED_CANDIDATE": {
+        "correct": 6,
+        "incorrect": 0,
+        "unverified": 0,
+        "total": 6,
+        "verified_total": 6,
+        "precision_on_verified": 1.0,
+        "confirmed_rate": 1.0
+      },
+      "INIT_REEXPORT": {
+        "correct": 6,
+        "incorrect": 0,
+        "unverified": 0,
+        "total": 6,
+        "verified_total": 6,
+        "precision_on_verified": 1.0,
+        "confirmed_rate": 1.0
+      },
+      "LOCAL_LEXICAL": {
+        "correct": 11,
+        "incorrect": 0,
+        "unverified": 0,
+        "total": 11,
+        "verified_total": 11,
+        "precision_on_verified": 1.0,
+        "confirmed_rate": 1.0
+      },
+      "SELF_METHOD": {
+        "correct": 10,
+        "incorrect": 0,
+        "unverified": 0,
+        "total": 10,
+        "verified_total": 10,
+        "precision_on_verified": 1.0,
+        "confirmed_rate": 1.0
+      },
+      "UNIQUE_GLOBAL_HEURISTIC": {
+        "correct": 2,
+        "incorrect": 0,
+        "unverified": 3,
+        "total": 5,
+        "verified_total": 2,
+        "precision_on_verified": 1.0,
+        "confirmed_rate": 0.4
+      }
+    }
+  },
+  "repositories": [
+    {
+      "name": "typer",
+      "repository_id": "13f8b749-a941-4377-9f2c-87a02574030b",
+      "version_id": "849f17f6-0b06-459b-98ab-128e1f4a1482",
+      "build_id": "e9365a6f-4fd6-4ead-8862-ab02d8bce767",
+      "commit_sha": "38cbb1f4784f116cfc77c0fff7ecd3cad8aa2275",
+      "graph_summary": {
+        "repomap_token_count": 1479,
+        "repomap_token_budget": 1500,
+        "repomap_rendered_file_count": 6,
+        "repomap_over_budget_clamped_tokens": 1479,
+        "top_symbols": [
+          {
+            "qualified_name": "typer.models",
+            "path": "typer/models.py",
+            "pagerank_score": 0.08156375
+          },
+          {
+            "qualified_name": "typer",
+            "path": "typer/__init__.py",
+            "pagerank_score": 0.04884104
+          },
+          {
+            "qualified_name": "typer.models.ParameterInfo",
+            "path": "typer/models.py",
+            "pagerank_score": 0.03286138
+          },
+          {
+            "qualified_name": "typer.main.Typer",
+            "path": "typer/main.py",
+            "pagerank_score": 0.03142712
+          },
+          {
+            "qualified_name": "typer.models.TyperInfo",
+            "path": "typer/models.py",
+            "pagerank_score": 0.02845751
+          }
+        ],
+        "pool_status_counts": {
+          "RESOLVED": 98,
+          "CANDIDATE": 2
+        },
+        "pool_method_counts": {
+          "EXPLICIT_IMPORT": 44,
+          "LOCAL_LEXICAL": 10,
+          "INIT_REEXPORT": 39,
+          "INHERITED_CANDIDATE": 2,
+          "SELF_METHOD": 5
+        },
+        "audit_summary": {
+          "overall": {
+            "correct": 25,
+            "incorrect": 0,
+            "unverified": 0,
+            "total": 25,
+            "verified_total": 25,
+            "precision_on_verified": 1.0,
+            "confirmed_rate": 1.0
+          },
+          "resolved_only": {
+            "correct": 23,
+            "incorrect": 0,
+            "unverified": 0,
+            "total": 23,
+            "verified_total": 23,
+            "precision_on_verified": 1.0,
+            "confirmed_rate": 1.0
+          },
+          "candidate_only": {
+            "correct": 2,
+            "incorrect": 0,
+            "unverified": 0,
+            "total": 2,
+            "verified_total": 2,
+            "precision_on_verified": 1.0,
+            "confirmed_rate": 1.0
+          },
+          "by_method": {
+            "EXPLICIT_IMPORT": {
+              "correct": 6,
+              "incorrect": 0,
+              "unverified": 0,
+              "total": 6,
+              "verified_total": 6,
+              "precision_on_verified": 1.0,
+              "confirmed_rate": 1.0
+            },
+            "INHERITED_CANDIDATE": {
+              "correct": 2,
+              "incorrect": 0,
+              "unverified": 0,
+              "total": 2,
+              "verified_total": 2,
+              "precision_on_verified": 1.0,
+              "confirmed_rate": 1.0
+            },
+            "INIT_REEXPORT": {
+              "correct": 6,
+              "incorrect": 0,
+              "unverified": 0,
+              "total": 6,
+              "verified_total": 6,
+              "precision_on_verified": 1.0,
+              "confirmed_rate": 1.0
+            },
+            "LOCAL_LEXICAL": {
+              "correct": 6,
+              "incorrect": 0,
+              "unverified": 0,
+              "total": 6,
+              "verified_total": 6,
+              "precision_on_verified": 1.0,
+              "confirmed_rate": 1.0
+            },
+            "SELF_METHOD": {
+              "correct": 5,
+              "incorrect": 0,
+              "unverified": 0,
+              "total": 5,
+              "verified_total": 5,
+              "precision_on_verified": 1.0,
+              "confirmed_rate": 1.0
+            }
+          }
+        },
+        "audited_samples": [
+          {
+            "source_symbol": "tests.test_completion.test_completion_install",
+            "target_symbol": "typer.testing.CliRunner",
+            "relation_type": "CALLS",
+            "target_name": "CliRunner",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "EXPLICIT_IMPORT",
+            "heuristic_weight": 0.9,
+            "evidence_location": "tests/test_completion/test_completion_install.py:15",
+            "evidence_source_line": "runner = CliRunner()",
+            "target_location": "typer/testing.py:9",
+            "target_def_line": "class CliRunner(ClickCliRunner):",
+            "verdict": "CORRECT",
+            "reason": "explicit import verified: from typer.testing import CliRunner"
+          },
+          {
+            "source_symbol": "typer.models.OptionInfo.__init__",
+            "target_symbol": "typer.models.ParameterInfo.__init__",
+            "relation_type": "CALLS",
+            "target_name": "super().__init__",
+            "resolution_status": "CANDIDATE",
+            "resolution_method": "INHERITED_CANDIDATE",
+            "heuristic_weight": 0.75,
+            "evidence_location": "typer/models.py:340",
+            "evidence_source_line": "super().__init__(",
+            "target_location": "typer/models.py:166",
+            "target_def_line": "def __init__(",
+            "verdict": "CORRECT",
+            "reason": "MRO verified: OptionInfo.__init__ resolves to typer.models.ParameterInfo.__init__"
+          },
+          {
+            "source_symbol": "docs_src.arguments.help.tutorial002_an",
+            "target_symbol": "typer.main.run",
+            "relation_type": "CALLS",
+            "target_name": "typer.run",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "INIT_REEXPORT",
+            "heuristic_weight": 0.9,
+            "evidence_location": "docs_src/arguments/help/tutorial002_an.py:13",
+            "evidence_source_line": "typer.run(main)",
+            "target_location": "typer/main.py:1071",
+            "target_def_line": "def run(function: Callable[..., Any]) -> None:",
+            "verdict": "CORRECT",
+            "reason": "import typer + typer.run -> typer/__init__.py re-exports run from typer.main"
+          },
+          {
+            "source_symbol": "docs_src.parameter_types.custom_types.tutorial002.CustomClassParser.convert",
+            "target_symbol": "docs_src.parameter_types.custom_types.tutorial002.CustomClass",
+            "relation_type": "CALLS",
+            "target_name": "CustomClass",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "LOCAL_LEXICAL",
+            "heuristic_weight": 0.95,
+            "evidence_location": "docs_src/parameter_types/custom_types/tutorial002.py:17",
+            "evidence_source_line": "return CustomClass(value * 3)",
+            "target_location": "docs_src/parameter_types/custom_types/tutorial002.py:5",
+            "target_def_line": "class CustomClass:",
+            "verdict": "CORRECT",
+            "reason": "same-file lexical definition at docs_src/parameter_types/custom_types/tutorial002.py:5"
+          },
+          {
+            "source_symbol": "typer._completion_classes.BashComplete.complete",
+            "target_symbol": "typer._completion_classes.BashComplete.format_completion",
+            "relation_type": "CALLS",
+            "target_name": "self.format_completion",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "SELF_METHOD",
+            "heuristic_weight": 0.85,
+            "evidence_location": "typer/_completion_classes.py:66",
+            "evidence_source_line": "out = [self.format_completion(item) for item in completions]",
+            "target_location": "typer/_completion_classes.py:57",
+            "target_def_line": "def format_completion(self, item: click.shell_completion.CompletionItem) -> str:",
+            "verdict": "CORRECT",
+            "reason": "lexical method receiver verified on BashComplete"
+          },
+          {
+            "source_symbol": "docs_src.testing.app03.test_main",
+            "target_symbol": "typer.testing.CliRunner",
+            "relation_type": "CALLS",
+            "target_name": "CliRunner",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "EXPLICIT_IMPORT",
+            "heuristic_weight": 0.9,
+            "evidence_location": "docs_src/testing/app03/test_main.py:9",
+            "evidence_source_line": "runner = CliRunner()",
+            "target_location": "typer/testing.py:9",
+            "target_def_line": "class CliRunner(ClickCliRunner):",
+            "verdict": "CORRECT",
+            "reason": "explicit import verified: from typer.testing import CliRunner"
+          },
+          {
+            "source_symbol": "typer.models.ArgumentInfo.__init__",
+            "target_symbol": "typer.models.ParameterInfo.__init__",
+            "relation_type": "CALLS",
+            "target_name": "super().__init__",
+            "resolution_status": "CANDIDATE",
+            "resolution_method": "INHERITED_CANDIDATE",
+            "heuristic_weight": 0.75,
+            "evidence_location": "typer/models.py:460",
+            "evidence_source_line": "super().__init__(",
+            "target_location": "typer/models.py:166",
+            "target_def_line": "def __init__(",
+            "verdict": "CORRECT",
+            "reason": "MRO verified: ArgumentInfo.__init__ resolves to typer.models.ParameterInfo.__init__"
+          },
+          {
+            "source_symbol": "docs_src.arguments.help.tutorial003",
+            "target_symbol": "typer.main.run",
+            "relation_type": "CALLS",
+            "target_name": "typer.run",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "INIT_REEXPORT",
+            "heuristic_weight": 0.9,
+            "evidence_location": "docs_src/arguments/help/tutorial003.py:12",
+            "evidence_source_line": "typer.run(main)",
+            "target_location": "typer/main.py:1071",
+            "target_def_line": "def run(function: Callable[..., Any]) -> None:",
+            "verdict": "CORRECT",
+            "reason": "import typer + typer.run -> typer/__init__.py re-exports run from typer.main"
+          },
+          {
+            "source_symbol": "typer.main.get_command",
+            "target_symbol": "typer.main.get_install_completion_arguments",
+            "relation_type": "CALLS",
+            "target_name": "get_install_completion_arguments",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "LOCAL_LEXICAL",
+            "heuristic_weight": 0.95,
+            "evidence_location": "typer/main.py:354",
+            "evidence_source_line": "click_install_param, click_show_param = get_install_completion_arguments()",
+            "target_location": "typer/main.py:121",
+            "target_def_line": "def get_install_completion_arguments() -> Tuple[click.Parameter, click.Parameter]:",
+            "verdict": "CORRECT",
+            "reason": "same-file lexical definition at typer/main.py:121"
+          },
+          {
+            "source_symbol": "typer._completion_classes.ZshComplete.complete",
+            "target_symbol": "typer._completion_classes.ZshComplete.get_completion_args",
+            "relation_type": "CALLS",
+            "target_name": "self.get_completion_args",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "SELF_METHOD",
+            "heuristic_weight": 0.85,
+            "evidence_location": "typer/_completion_classes.py:111",
+            "evidence_source_line": "args, incomplete = self.get_completion_args()",
+            "target_location": "typer/_completion_classes.py:81",
+            "target_def_line": "def get_completion_args(self) -> Tuple[List[str], str]:",
+            "verdict": "CORRECT",
+            "reason": "lexical method receiver verified on ZshComplete"
+          },
+          {
+            "source_symbol": "tests.test_completion.test_completion_show",
+            "target_symbol": "typer.testing.CliRunner",
+            "relation_type": "CALLS",
+            "target_name": "CliRunner",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "EXPLICIT_IMPORT",
+            "heuristic_weight": 0.9,
+            "evidence_location": "tests/test_completion/test_completion_show.py:12",
+            "evidence_source_line": "runner = CliRunner()",
+            "target_location": "typer/testing.py:9",
+            "target_def_line": "class CliRunner(ClickCliRunner):",
+            "verdict": "CORRECT",
+            "reason": "explicit import verified: from typer.testing import CliRunner"
+          },
+          {
+            "source_symbol": "docs_src.arguments.help.tutorial002",
+            "target_symbol": "typer.main.run",
+            "relation_type": "CALLS",
+            "target_name": "typer.run",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "INIT_REEXPORT",
+            "heuristic_weight": 0.9,
+            "evidence_location": "docs_src/arguments/help/tutorial002.py:12",
+            "evidence_source_line": "typer.run(main)",
+            "target_location": "typer/main.py:1071",
+            "target_def_line": "def run(function: Callable[..., Any]) -> None:",
+            "verdict": "CORRECT",
+            "reason": "import typer + typer.run -> typer/__init__.py re-exports run from typer.main"
+          },
+          {
+            "source_symbol": "typer._completion_classes.ZshComplete.format_completion",
+            "target_symbol": "typer._completion_classes.ZshComplete.format_completion.escape",
+            "relation_type": "CALLS",
+            "target_name": "escape",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "LOCAL_LEXICAL",
+            "heuristic_weight": 0.95,
+            "evidence_location": "typer/_completion_classes.py:108",
+            "evidence_source_line": "return f'\"{escape(item.value)}\"'",
+            "target_location": "typer/_completion_classes.py:93",
+            "target_def_line": "def escape(s: str) -> str:",
+            "verdict": "CORRECT",
+            "reason": "same-file lexical definition at typer/_completion_classes.py:93"
+          },
+          {
+            "source_symbol": "typer._completion_classes.ZshComplete.complete",
+            "target_symbol": "typer._completion_classes.ZshComplete.format_completion",
+            "relation_type": "CALLS",
+            "target_name": "self.format_completion",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "SELF_METHOD",
+            "heuristic_weight": 0.85,
+            "evidence_location": "typer/_completion_classes.py:113",
+            "evidence_source_line": "res = [self.format_completion(item) for item in completions]",
+            "target_location": "typer/_completion_classes.py:92",
+            "target_def_line": "def format_completion(self, item: click.shell_completion.CompletionItem) -> str:",
+            "verdict": "CORRECT",
+            "reason": "lexical method receiver verified on ZshComplete"
+          },
+          {
+            "source_symbol": "typer.main.Typer.add_typer",
+            "target_symbol": "typer.models.TyperInfo",
+            "relation_type": "CALLS",
+            "target_name": "TyperInfo",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "EXPLICIT_IMPORT",
+            "heuristic_weight": 0.9,
+            "evidence_location": "typer/main.py:297",
+            "evidence_source_line": "TyperInfo(",
+            "target_location": "typer/models.py:120",
+            "target_def_line": "class TyperInfo:",
+            "verdict": "CORRECT",
+            "reason": "explicit import verified: from typer.models import TyperInfo"
+          },
+          {
+            "source_symbol": "docs_src.app_dir.tutorial001",
+            "target_symbol": "typer.main.run",
+            "relation_type": "CALLS",
+            "target_name": "typer.run",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "INIT_REEXPORT",
+            "heuristic_weight": 0.9,
+            "evidence_location": "docs_src/app_dir/tutorial001.py:16",
+            "evidence_source_line": "typer.run(main)",
+            "target_location": "typer/main.py:1071",
+            "target_def_line": "def run(function: Callable[..., Any]) -> None:",
+            "verdict": "CORRECT",
+            "reason": "import typer + typer.run -> typer/__init__.py re-exports run from typer.main"
+          },
+          {
+            "source_symbol": "docs_src.parameter_types.custom_types.tutorial002_an.CustomClassParser.convert",
+            "target_symbol": "docs_src.parameter_types.custom_types.tutorial002_an.CustomClass",
+            "relation_type": "CALLS",
+            "target_name": "CustomClass",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "LOCAL_LEXICAL",
+            "heuristic_weight": 0.95,
+            "evidence_location": "docs_src/parameter_types/custom_types/tutorial002_an.py:18",
+            "evidence_source_line": "return CustomClass(value * 3)",
+            "target_location": "docs_src/parameter_types/custom_types/tutorial002_an.py:6",
+            "target_def_line": "class CustomClass:",
+            "verdict": "CORRECT",
+            "reason": "same-file lexical definition at docs_src/parameter_types/custom_types/tutorial002_an.py:6"
+          },
+          {
+            "source_symbol": "typer._completion_classes.BashComplete.complete",
+            "target_symbol": "typer._completion_classes.BashComplete.get_completion_args",
+            "relation_type": "CALLS",
+            "target_name": "self.get_completion_args",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "SELF_METHOD",
+            "heuristic_weight": 0.85,
+            "evidence_location": "typer/_completion_classes.py:64",
+            "evidence_source_line": "args, incomplete = self.get_completion_args()",
+            "target_location": "typer/_completion_classes.py:45",
+            "target_def_line": "def get_completion_args(self) -> Tuple[List[str], str]:",
+            "verdict": "CORRECT",
+            "reason": "lexical method receiver verified on BashComplete"
+          },
+          {
+            "source_symbol": "typer.main.get_click_param",
+            "target_symbol": "typer.models.OptionInfo",
+            "relation_type": "CALLS",
+            "target_name": "OptionInfo",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "EXPLICIT_IMPORT",
+            "heuristic_weight": 0.9,
+            "evidence_location": "typer/main.py:823",
+            "evidence_source_line": "parameter_info = OptionInfo()",
+            "target_location": "typer/models.py:274",
+            "target_def_line": "class OptionInfo(ParameterInfo):",
+            "verdict": "CORRECT",
+            "reason": "explicit import verified: from typer.models import OptionInfo"
+          },
+          {
+            "source_symbol": "docs_src.commands.help.tutorial003",
+            "target_symbol": "typer.main.Typer",
+            "relation_type": "CALLS",
+            "target_name": "typer.Typer",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "INIT_REEXPORT",
+            "heuristic_weight": 0.9,
+            "evidence_location": "docs_src/commands/help/tutorial003.py:3",
+            "evidence_source_line": "app = typer.Typer()",
+            "target_location": "typer/main.py:128",
+            "target_def_line": "class Typer:",
+            "verdict": "CORRECT",
+            "reason": "import typer + typer.Typer -> typer/__init__.py re-exports Typer from typer.main"
+          },
+          {
+            "source_symbol": "typer.main.get_command",
+            "target_symbol": "typer.main.get_command_from_info",
+            "relation_type": "CALLS",
+            "target_name": "get_command_from_info",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "LOCAL_LEXICAL",
+            "heuristic_weight": 0.95,
+            "evidence_location": "typer/main.py:376",
+            "evidence_source_line": "click_command = get_command_from_info(",
+            "target_location": "typer/main.py:568",
+            "target_def_line": "def get_command_from_info(",
+            "verdict": "CORRECT",
+            "reason": "same-file lexical definition at typer/main.py:568"
+          },
+          {
+            "source_symbol": "tests.test_param_meta_empty.test_default_with_class_with_custom_eq.StupidClass.__ne__",
+            "target_symbol": "tests.test_param_meta_empty.test_default_with_class_with_custom_eq.StupidClass.__eq__",
+            "relation_type": "CALLS",
+            "target_name": "self.__eq__",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "SELF_METHOD",
+            "heuristic_weight": 0.85,
+            "evidence_location": "tests/test_param_meta_empty.py:25",
+            "evidence_source_line": "return not self.__eq__(other)",
+            "target_location": "tests/test_param_meta_empty.py:16",
+            "target_def_line": "def __eq__(self, other) -> bool:",
+            "verdict": "CORRECT",
+            "reason": "lexical method receiver verified on StupidClass"
+          },
+          {
+            "source_symbol": "tests.test_others.test_too_many_parsers",
+            "target_symbol": "typer.models.ParameterInfo",
+            "relation_type": "CALLS",
+            "target_name": "ParameterInfo",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "EXPLICIT_IMPORT",
+            "heuristic_weight": 0.9,
+            "evidence_location": "tests/test_others.py:56",
+            "evidence_source_line": "ParameterInfo(parser=custom_parser, click_type=CustomClickParser())",
+            "target_location": "typer/models.py:165",
+            "target_def_line": "class ParameterInfo:",
+            "verdict": "CORRECT",
+            "reason": "explicit import verified: from typer.models import ParameterInfo"
+          },
+          {
+            "source_symbol": "docs_src.arguments.help.tutorial001_an",
+            "target_symbol": "typer.main.run",
+            "relation_type": "CALLS",
+            "target_name": "typer.run",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "INIT_REEXPORT",
+            "heuristic_weight": 0.9,
+            "evidence_location": "docs_src/arguments/help/tutorial001_an.py:10",
+            "evidence_source_line": "typer.run(main)",
+            "target_location": "typer/main.py:1071",
+            "target_def_line": "def run(function: Callable[..., Any]) -> None:",
+            "verdict": "CORRECT",
+            "reason": "import typer + typer.run -> typer/__init__.py re-exports run from typer.main"
+          },
+          {
+            "source_symbol": "typer.main.get_command",
+            "target_symbol": "typer.main.get_group",
+            "relation_type": "CALLS",
+            "target_name": "get_group",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "LOCAL_LEXICAL",
+            "heuristic_weight": 0.95,
+            "evidence_location": "typer/main.py:362",
+            "evidence_source_line": "click_command: click.Command = get_group(typer_instance)",
+            "target_location": "typer/main.py:343",
+            "target_def_line": "def get_group(typer_instance: Typer) -> TyperGroup:",
+            "verdict": "CORRECT",
+            "reason": "same-file lexical definition at typer/main.py:343"
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "typer-01",
+          "category": "定位",
+          "intent": "SYMBOL_LOOKUP",
+          "answerability": "ANSWERABLE",
+          "g2_context_chunks": 10,
+          "g2_context_tokens": 4961,
+          "g3_expanded_count": 4,
+          "g3_context_chunks": 12,
+          "g3_context_tokens": 6558,
+          "core6_g2_chunks": 6,
+          "core6_g3_chunks": 10,
+          "focused_repomap_tokens": 1492,
+          "focused_repomap_rendered_files": 8,
+          "focus_symbols": [
+            "decorator",
+            "callback",
+            "tutorial002",
+            "tutorial004",
+            "tutorial003"
+          ],
+          "G2_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 0,
+            "span_recall_at_10": 0,
+            "mrr_at_10": 0.0
+          },
+          "G3_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 0,
+            "span_recall_at_10": 0,
+            "mrr_at_10": 0.0
+          },
+          "G3_full_pack": {
+            "file_recall_in_pack": 1,
+            "symbol_recall_in_pack": 1,
+            "span_recall_in_pack": 0,
+            "mrr_in_pack": 0.0
+          },
+          "G2_core6_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 0,
+            "span_recall_at_10": 0,
+            "mrr_at_10": 0.0
+          },
+          "G3_core6_graph_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 0,
+            "mrr_at_10": 0.0
+          },
+          "repomap_rendered_file_recall": {
+            "global": 1,
+            "personalized": 1
+          }
+        },
+        {
+          "id": "typer-02",
+          "category": "逻辑",
+          "intent": "CODE_QA",
+          "answerability": "ANSWERABLE",
+          "g2_context_chunks": 10,
+          "g2_context_tokens": 5881,
+          "g3_expanded_count": 9,
+          "g3_context_chunks": 12,
+          "g3_context_tokens": 6146,
+          "core6_g2_chunks": 6,
+          "core6_g3_chunks": 10,
+          "focused_repomap_tokens": 1478,
+          "focused_repomap_rendered_files": 6,
+          "focus_symbols": [
+            "get_command",
+            "main",
+            "get_group_from_info",
+            "testing",
+            "maybe_add_run_to_cli"
+          ],
+          "G2_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_full_pack": {
+            "file_recall_in_pack": 1,
+            "symbol_recall_in_pack": 1,
+            "span_recall_in_pack": 1,
+            "mrr_in_pack": 1.0
+          },
+          "G2_core6_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_core6_graph_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "repomap_rendered_file_recall": {
+            "global": 1,
+            "personalized": 1
+          }
+        },
+        {
+          "id": "typer-03",
+          "category": "逻辑",
+          "intent": "CODE_QA",
+          "answerability": "ANSWERABLE",
+          "g2_context_chunks": 10,
+          "g2_context_tokens": 5471,
+          "g3_expanded_count": 8,
+          "g3_context_chunks": 12,
+          "g3_context_tokens": 6233,
+          "core6_g2_chunks": 6,
+          "core6_g3_chunks": 10,
+          "focused_repomap_tokens": 1499,
+          "focused_repomap_rendered_files": 6,
+          "focus_symbols": [
+            "get_group_from_info",
+            "get_group",
+            "main",
+            "add_typer",
+            "solve_typer_info_help"
+          ],
+          "G2_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_full_pack": {
+            "file_recall_in_pack": 1,
+            "symbol_recall_in_pack": 1,
+            "span_recall_in_pack": 1,
+            "mrr_in_pack": 1.0
+          },
+          "G2_core6_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_core6_graph_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "repomap_rendered_file_recall": {
+            "global": 1,
+            "personalized": 1
+          }
+        },
+        {
+          "id": "typer-04",
+          "category": "逻辑",
+          "intent": "CODE_QA",
+          "answerability": "ANSWERABLE",
+          "g2_context_chunks": 7,
+          "g2_context_tokens": 5859,
+          "g3_expanded_count": 5,
+          "g3_context_chunks": 10,
+          "g3_context_tokens": 7837,
+          "core6_g2_chunks": 3,
+          "core6_g3_chunks": 8,
+          "focused_repomap_tokens": 1492,
+          "focused_repomap_rendered_files": 6,
+          "focus_symbols": [
+            "get_callback",
+            "wrapper",
+            "get_param_callback",
+            "get_param_completion",
+            "main"
+          ],
+          "G2_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_full_pack": {
+            "file_recall_in_pack": 1,
+            "symbol_recall_in_pack": 1,
+            "span_recall_in_pack": 1,
+            "mrr_in_pack": 1.0
+          },
+          "G2_core6_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_core6_graph_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "repomap_rendered_file_recall": {
+            "global": 1,
+            "personalized": 1
+          }
+        },
+        {
+          "id": "typer-05",
+          "category": "定位",
+          "intent": "SYMBOL_LOOKUP",
+          "answerability": "ANSWERABLE",
+          "g2_context_chunks": 10,
+          "g2_context_tokens": 6477,
+          "g3_expanded_count": 9,
+          "g3_context_chunks": 12,
+          "g3_context_tokens": 6710,
+          "core6_g2_chunks": 6,
+          "core6_g3_chunks": 10,
+          "focused_repomap_tokens": 1499,
+          "focused_repomap_rendered_files": 6,
+          "focus_symbols": [
+            "get_click_param",
+            "main",
+            "get_params_convertors_ctx_param_name_from_function",
+            "get_params_from_function",
+            "_typer_format_options"
+          ],
+          "G2_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_full_pack": {
+            "file_recall_in_pack": 1,
+            "symbol_recall_in_pack": 1,
+            "span_recall_in_pack": 1,
+            "mrr_in_pack": 1.0
+          },
+          "G2_core6_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_core6_graph_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "repomap_rendered_file_recall": {
+            "global": 1,
+            "personalized": 1
+          }
+        },
+        {
+          "id": "typer-06",
+          "category": "跨文件",
+          "intent": "CALL_FLOW",
+          "answerability": "ANSWERABLE",
+          "g2_context_chunks": 10,
+          "g2_context_tokens": 4128,
+          "g3_expanded_count": 2,
+          "g3_context_chunks": 12,
+          "g3_context_tokens": 4832,
+          "core6_g2_chunks": 6,
+          "core6_g3_chunks": 10,
+          "focused_repomap_tokens": 1474,
+          "focused_repomap_rendered_files": 6,
+          "focus_symbols": [
+            "show_callback",
+            "get_completion_script",
+            "install",
+            "_completion_shared",
+            "_typer_main_shell_completion"
+          ],
+          "G2_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_full_pack": {
+            "file_recall_in_pack": 1,
+            "symbol_recall_in_pack": 1,
+            "span_recall_in_pack": 1,
+            "mrr_in_pack": 1.0
+          },
+          "G2_core6_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_core6_graph_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "repomap_rendered_file_recall": {
+            "global": 0.5,
+            "personalized": 1
+          }
+        },
+        {
+          "id": "typer-07",
+          "category": "跨文件",
+          "intent": "CALL_FLOW",
+          "answerability": "ANSWERABLE",
+          "g2_context_chunks": 10,
+          "g2_context_tokens": 3395,
+          "g3_expanded_count": 2,
+          "g3_context_chunks": 12,
+          "g3_context_tokens": 4101,
+          "core6_g2_chunks": 6,
+          "core6_g3_chunks": 8,
+          "focused_repomap_tokens": 1493,
+          "focused_repomap_rendered_files": 7,
+          "focus_symbols": [
+            "test_completion_install_bash",
+            "test_install_completion",
+            "install_bash",
+            "test_completion_install_zsh",
+            "test_completion_install_powershell"
+          ],
+          "G2_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 0.3333333333333333
+          },
+          "G3_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 0.3333333333333333
+          },
+          "G3_full_pack": {
+            "file_recall_in_pack": 1,
+            "symbol_recall_in_pack": 1,
+            "span_recall_in_pack": 1,
+            "mrr_in_pack": 0.3333333333333333
+          },
+          "G2_core6_at_10": {
+            "file_recall_at_10": 0.5,
+            "symbol_recall_at_10": 0.5,
+            "span_recall_at_10": 0.5,
+            "mrr_at_10": 0.3333333333333333
+          },
+          "G3_core6_graph_at_10": {
+            "file_recall_at_10": 0.5,
+            "symbol_recall_at_10": 0.5,
+            "span_recall_at_10": 0.5,
+            "mrr_at_10": 0.3333333333333333
+          },
+          "repomap_rendered_file_recall": {
+            "global": 0.5,
+            "personalized": 0.5
+          }
+        },
+        {
+          "id": "typer-08",
+          "category": "定位",
+          "intent": "SYMBOL_LOOKUP",
+          "answerability": "ANSWERABLE",
+          "g2_context_chunks": 9,
+          "g2_context_tokens": 6202,
+          "g3_expanded_count": 0,
+          "g3_context_chunks": 9,
+          "g3_context_tokens": 6202,
+          "core6_g2_chunks": 6,
+          "core6_g3_chunks": 6,
+          "focused_repomap_tokens": 1497,
+          "focused_repomap_rendered_files": 6,
+          "focus_symbols": [
+            "except_hook",
+            "__call__",
+            "DeveloperExceptionConfig",
+            "main",
+            "__init__"
+          ],
+          "G2_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 0.5
+          },
+          "G3_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 0.5
+          },
+          "G3_full_pack": {
+            "file_recall_in_pack": 1,
+            "symbol_recall_in_pack": 1,
+            "span_recall_in_pack": 1,
+            "mrr_in_pack": 0.5
+          },
+          "G2_core6_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 0.5
+          },
+          "G3_core6_graph_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 0.5
+          },
+          "repomap_rendered_file_recall": {
+            "global": 1,
+            "personalized": 1
+          }
+        },
+        {
+          "id": "typer-09",
+          "category": "无答案",
+          "intent": "CODE_QA",
+          "answerability": "UNANSWERABLE",
+          "g2_context_chunks": 10,
+          "g2_context_tokens": 2613,
+          "g3_expanded_count": 6,
+          "g3_context_chunks": 12,
+          "g3_context_tokens": 3501,
+          "core6_g2_chunks": 6,
+          "core6_g3_chunks": 10,
+          "focused_repomap_tokens": 1492,
+          "focused_repomap_rendered_files": 6,
+          "focus_symbols": [
+            "install",
+            "_completion_classes",
+            "_main_shell_completion",
+            "get_completion_script",
+            "shell_complete"
+          ]
+        },
+        {
+          "id": "typer-10",
+          "category": "无答案",
+          "intent": "CODE_QA",
+          "answerability": "UNANSWERABLE",
+          "g2_context_chunks": 10,
+          "g2_context_tokens": 6276,
+          "g3_expanded_count": 3,
+          "g3_context_chunks": 12,
+          "g3_context_tokens": 7637,
+          "core6_g2_chunks": 6,
+          "core6_g3_chunks": 9,
+          "focused_repomap_tokens": 1477,
+          "focused_repomap_rendered_files": 6,
+          "focus_symbols": [
+            "invoke",
+            "extended_app_cli",
+            "multi_app_cli",
+            "TyperCLIGroup",
+            "list_commands"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "httpx",
+      "repository_id": "91d56282-7df9-47d3-bda6-56387d04d2f3",
+      "version_id": "413c0266-44a5-4f51-98c0-5012bbe9a0f6",
+      "build_id": "bee35b3c-fdd4-41de-84d7-2ab3c50f7d72",
+      "commit_sha": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+      "graph_summary": {
+        "repomap_token_count": 1488,
+        "repomap_token_budget": 1500,
+        "repomap_rendered_file_count": 8,
+        "repomap_over_budget_clamped_tokens": 1488,
+        "top_symbols": [
+          {
+            "qualified_name": "httpx",
+            "path": "httpx/__init__.py",
+            "pagerank_score": 0.05949183
+          },
+          {
+            "qualified_name": "httpx._status_codes.codes",
+            "path": "httpx/_status_codes.py",
+            "pagerank_score": 0.02772995
+          },
+          {
+            "qualified_name": "httpx._exceptions.HTTPError",
+            "path": "httpx/_exceptions.py",
+            "pagerank_score": 0.02515877
+          },
+          {
+            "qualified_name": "httpx._utils",
+            "path": "httpx/_utils.py",
+            "pagerank_score": 0.02371573
+          },
+          {
+            "qualified_name": "httpx._types.SyncByteStream",
+            "path": "httpx/_types.py",
+            "pagerank_score": 0.02369372
+          }
+        ],
+        "pool_status_counts": {
+          "RESOLVED": 82,
+          "CANDIDATE": 16
+        },
+        "pool_method_counts": {
+          "LOCAL_LEXICAL": 24,
+          "EXPLICIT_IMPORT": 46,
+          "INHERITED_CANDIDATE": 4,
+          "SELF_METHOD": 12,
+          "UNIQUE_GLOBAL_HEURISTIC": 12
+        },
+        "audit_summary": {
+          "overall": {
+            "correct": 22,
+            "incorrect": 0,
+            "unverified": 3,
+            "total": 25,
+            "verified_total": 22,
+            "precision_on_verified": 1.0,
+            "confirmed_rate": 0.88
+          },
+          "resolved_only": {
+            "correct": 16,
+            "incorrect": 0,
+            "unverified": 0,
+            "total": 16,
+            "verified_total": 16,
+            "precision_on_verified": 1.0,
+            "confirmed_rate": 1.0
+          },
+          "candidate_only": {
+            "correct": 6,
+            "incorrect": 0,
+            "unverified": 3,
+            "total": 9,
+            "verified_total": 6,
+            "precision_on_verified": 1.0,
+            "confirmed_rate": 0.6667
+          },
+          "by_method": {
+            "EXPLICIT_IMPORT": {
+              "correct": 6,
+              "incorrect": 0,
+              "unverified": 0,
+              "total": 6,
+              "verified_total": 6,
+              "precision_on_verified": 1.0,
+              "confirmed_rate": 1.0
+            },
+            "INHERITED_CANDIDATE": {
+              "correct": 4,
+              "incorrect": 0,
+              "unverified": 0,
+              "total": 4,
+              "verified_total": 4,
+              "precision_on_verified": 1.0,
+              "confirmed_rate": 1.0
+            },
+            "LOCAL_LEXICAL": {
+              "correct": 5,
+              "incorrect": 0,
+              "unverified": 0,
+              "total": 5,
+              "verified_total": 5,
+              "precision_on_verified": 1.0,
+              "confirmed_rate": 1.0
+            },
+            "SELF_METHOD": {
+              "correct": 5,
+              "incorrect": 0,
+              "unverified": 0,
+              "total": 5,
+              "verified_total": 5,
+              "precision_on_verified": 1.0,
+              "confirmed_rate": 1.0
+            },
+            "UNIQUE_GLOBAL_HEURISTIC": {
+              "correct": 2,
+              "incorrect": 0,
+              "unverified": 3,
+              "total": 5,
+              "verified_total": 2,
+              "precision_on_verified": 1.0,
+              "confirmed_rate": 0.4
+            }
+          }
+        },
+        "audited_samples": [
+          {
+            "source_symbol": "httpx._client.BaseClient._merge_url",
+            "target_symbol": "httpx._urls.URL",
+            "relation_type": "CALLS",
+            "target_name": "URL",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "EXPLICIT_IMPORT",
+            "heuristic_weight": 0.9,
+            "evidence_location": "httpx/_client.py:396",
+            "evidence_source_line": "merge_url = URL(url)",
+            "target_location": "httpx/_urls.py:15",
+            "target_def_line": "class URL:",
+            "verdict": "CORRECT",
+            "reason": "explicit import verified: from httpx._urls import URL"
+          },
+          {
+            "source_symbol": "httpx._exceptions.HTTPStatusError.__init__",
+            "target_symbol": "httpx._exceptions.HTTPError.__init__",
+            "relation_type": "CALLS",
+            "target_name": "super().__init__",
+            "resolution_status": "CANDIDATE",
+            "resolution_method": "INHERITED_CANDIDATE",
+            "heuristic_weight": 0.75,
+            "evidence_location": "httpx/_exceptions.py:266",
+            "evidence_source_line": "super().__init__(message)",
+            "target_location": "httpx/_exceptions.py:92",
+            "target_def_line": "def __init__(self, message: str) -> None:",
+            "verdict": "CORRECT",
+            "reason": "MRO verified: HTTPStatusError.__init__ resolves to httpx._exceptions.HTTPError.__init__"
+          },
+          {
+            "source_symbol": "httpx._status_codes.codes.get_reason_phrase",
+            "target_symbol": "httpx._status_codes.codes",
+            "relation_type": "CALLS",
+            "target_name": "codes",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "LOCAL_LEXICAL",
+            "heuristic_weight": 0.95,
+            "evidence_location": "httpx/_status_codes.py:41",
+            "evidence_source_line": "return codes(value).phrase  # type: ignore",
+            "target_location": "httpx/_status_codes.py:8",
+            "target_def_line": "class codes(IntEnum):",
+            "verdict": "CORRECT",
+            "reason": "same-file lexical definition at httpx/_status_codes.py:8"
+          },
+          {
+            "source_symbol": "httpx._auth.Auth.sync_auth_flow",
+            "target_symbol": "httpx._auth.Auth.auth_flow",
+            "relation_type": "CALLS",
+            "target_name": "self.auth_flow",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "SELF_METHOD",
+            "heuristic_weight": 0.85,
+            "evidence_location": "httpx/_auth.py:74",
+            "evidence_source_line": "flow = self.auth_flow(request)",
+            "target_location": "httpx/_auth.py:38",
+            "target_def_line": "def auth_flow(self, request: Request) -> typing.Generator[Request, Response, None]:",
+            "verdict": "CORRECT",
+            "reason": "lexical method receiver verified on Auth"
+          },
+          {
+            "source_symbol": "tests.test_auth.test_digest_auth_rfc_2069",
+            "target_symbol": "httpx._auth.Auth.sync_auth_flow",
+            "relation_type": "CALLS",
+            "target_name": "auth.sync_auth_flow",
+            "resolution_status": "CANDIDATE",
+            "resolution_method": "UNIQUE_GLOBAL_HEURISTIC",
+            "heuristic_weight": 0.45,
+            "evidence_location": "tests/test_auth.py:154",
+            "evidence_source_line": "flow = auth.sync_auth_flow(request)",
+            "target_location": "httpx/_auth.py:62",
+            "target_def_line": "def sync_auth_flow(",
+            "verdict": "UNVERIFIED",
+            "reason": "receiver type of `auth.sync_auth_flow` cannot be statically confirmed"
+          },
+          {
+            "source_symbol": "httpx._client.BaseClient._merge_queryparams",
+            "target_symbol": "httpx._urls.QueryParams",
+            "relation_type": "CALLS",
+            "target_name": "QueryParams",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "EXPLICIT_IMPORT",
+            "heuristic_weight": 0.9,
+            "evidence_location": "httpx/_client.py:441",
+            "evidence_source_line": "merged_queryparams = QueryParams(self.params)",
+            "target_location": "httpx/_urls.py:420",
+            "target_def_line": "class QueryParams(typing.Mapping[str, str]):",
+            "verdict": "CORRECT",
+            "reason": "explicit import verified: from httpx._urls import QueryParams"
+          },
+          {
+            "source_symbol": "httpx._client.AsyncClient.__init__",
+            "target_symbol": "httpx._client.BaseClient.__init__",
+            "relation_type": "CALLS",
+            "target_name": "super().__init__",
+            "resolution_status": "CANDIDATE",
+            "resolution_method": "INHERITED_CANDIDATE",
+            "heuristic_weight": 0.75,
+            "evidence_location": "httpx/_client.py:1376",
+            "evidence_source_line": "super().__init__(",
+            "target_location": "httpx/_client.py:189",
+            "target_def_line": "def __init__(",
+            "verdict": "CORRECT",
+            "reason": "MRO verified: AsyncClient.__init__ resolves to httpx._client.BaseClient.__init__"
+          },
+          {
+            "source_symbol": "httpx._urls.URL.__eq__",
+            "target_symbol": "httpx._urls.URL",
+            "relation_type": "CALLS",
+            "target_name": "URL",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "LOCAL_LEXICAL",
+            "heuristic_weight": 0.95,
+            "evidence_location": "httpx/_urls.py:372",
+            "evidence_source_line": "return isinstance(other, (URL, str)) and str(self) == str(URL(other))",
+            "target_location": "httpx/_urls.py:15",
+            "target_def_line": "class URL:",
+            "verdict": "CORRECT",
+            "reason": "same-file lexical definition at httpx/_urls.py:15"
+          },
+          {
+            "source_symbol": "httpx._auth.DigestAuth._build_auth_header",
+            "target_symbol": "httpx._auth.DigestAuth._get_client_nonce",
+            "relation_type": "CALLS",
+            "target_name": "self._get_client_nonce",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "SELF_METHOD",
+            "heuristic_weight": 0.85,
+            "evidence_location": "httpx/_auth.py:271",
+            "evidence_source_line": "cnonce = self._get_client_nonce(self._nonce_count, challenge.nonce)",
+            "target_location": "httpx/_auth.py:303",
+            "target_def_line": "def _get_client_nonce(self, nonce_count: int, nonce: bytes) -> bytes:",
+            "verdict": "CORRECT",
+            "reason": "lexical method receiver verified on DigestAuth"
+          },
+          {
+            "source_symbol": "httpx._client.AsyncClient._send_handling_auth",
+            "target_symbol": "httpx._auth.Auth.async_auth_flow",
+            "relation_type": "CALLS",
+            "target_name": "auth.async_auth_flow",
+            "resolution_status": "CANDIDATE",
+            "resolution_method": "UNIQUE_GLOBAL_HEURISTIC",
+            "heuristic_weight": 0.45,
+            "evidence_location": "httpx/_client.py:1652",
+            "evidence_source_line": "auth_flow = auth.async_auth_flow(request)",
+            "target_location": "httpx/_auth.py:87",
+            "target_def_line": "async def async_auth_flow(",
+            "verdict": "CORRECT",
+            "reason": "MRO verified: receiver Auth resolves `async_auth_flow` to Auth.async_auth_flow"
+          },
+          {
+            "source_symbol": "httpx._client.AsyncClient.__init__",
+            "target_symbol": "httpx._utils.URLPattern",
+            "relation_type": "CALLS",
+            "target_name": "URLPattern",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "EXPLICIT_IMPORT",
+            "heuristic_weight": 0.9,
+            "evidence_location": "httpx/_client.py:1428",
+            "evidence_source_line": "{URLPattern(key): transport for key, transport in mounts.items()}",
+            "target_location": "httpx/_utils.py:120",
+            "target_def_line": "class URLPattern:",
+            "verdict": "CORRECT",
+            "reason": "explicit import verified: from httpx._utils import URLPattern"
+          },
+          {
+            "source_symbol": "httpx._exceptions.RequestError.__init__",
+            "target_symbol": "httpx._exceptions.HTTPError.__init__",
+            "relation_type": "CALLS",
+            "target_name": "super().__init__",
+            "resolution_status": "CANDIDATE",
+            "resolution_method": "INHERITED_CANDIDATE",
+            "heuristic_weight": 0.75,
+            "evidence_location": "httpx/_exceptions.py:113",
+            "evidence_source_line": "super().__init__(message)",
+            "target_location": "httpx/_exceptions.py:92",
+            "target_def_line": "def __init__(self, message: str) -> None:",
+            "verdict": "CORRECT",
+            "reason": "MRO verified: RequestError.__init__ resolves to httpx._exceptions.HTTPError.__init__"
+          },
+          {
+            "source_symbol": "httpx._models.Headers.update",
+            "target_symbol": "httpx._models.Headers",
+            "relation_type": "CALLS",
+            "target_name": "Headers",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "LOCAL_LEXICAL",
+            "heuristic_weight": 0.95,
+            "evidence_location": "httpx/_models.py:275",
+            "evidence_source_line": "headers = Headers(headers)",
+            "target_location": "httpx/_models.py:139",
+            "target_def_line": "class Headers(typing.MutableMapping[str, str]):",
+            "verdict": "CORRECT",
+            "reason": "same-file lexical definition at httpx/_models.py:139"
+          },
+          {
+            "source_symbol": "httpx._client.BaseClient.__init__",
+            "target_symbol": "httpx._client.BaseClient._build_auth",
+            "relation_type": "CALLS",
+            "target_name": "self._build_auth",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "SELF_METHOD",
+            "heuristic_weight": 0.85,
+            "evidence_location": "httpx/_client.py:208",
+            "evidence_source_line": "self._auth = self._build_auth(auth)",
+            "target_location": "httpx/_client.py:445",
+            "target_def_line": "def _build_auth(self, auth: AuthTypes | None) -> Auth | None:",
+            "verdict": "CORRECT",
+            "reason": "lexical method receiver verified on BaseClient"
+          },
+          {
+            "source_symbol": "tests.test_auth.test_digest_auth_rfc_7616_sha_256",
+            "target_symbol": "httpx._auth.Auth.sync_auth_flow",
+            "relation_type": "CALLS",
+            "target_name": "auth.sync_auth_flow",
+            "resolution_status": "CANDIDATE",
+            "resolution_method": "UNIQUE_GLOBAL_HEURISTIC",
+            "heuristic_weight": 0.45,
+            "evidence_location": "tests/test_auth.py:263",
+            "evidence_source_line": "flow = auth.sync_auth_flow(request)",
+            "target_location": "httpx/_auth.py:62",
+            "target_def_line": "def sync_auth_flow(",
+            "verdict": "UNVERIFIED",
+            "reason": "receiver type of `auth.sync_auth_flow` cannot be statically confirmed"
+          },
+          {
+            "source_symbol": "httpx._client.BaseClient.__init__",
+            "target_symbol": "httpx._urls.QueryParams",
+            "relation_type": "CALLS",
+            "target_name": "QueryParams",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "EXPLICIT_IMPORT",
+            "heuristic_weight": 0.9,
+            "evidence_location": "httpx/_client.py:209",
+            "evidence_source_line": "self._params = QueryParams(params)",
+            "target_location": "httpx/_urls.py:420",
+            "target_def_line": "class QueryParams(typing.Mapping[str, str]):",
+            "verdict": "CORRECT",
+            "reason": "explicit import verified: from httpx._urls import QueryParams"
+          },
+          {
+            "source_symbol": "httpx._client.Client.__init__",
+            "target_symbol": "httpx._client.BaseClient.__init__",
+            "relation_type": "CALLS",
+            "target_name": "super().__init__",
+            "resolution_status": "CANDIDATE",
+            "resolution_method": "INHERITED_CANDIDATE",
+            "heuristic_weight": 0.75,
+            "evidence_location": "httpx/_client.py:662",
+            "evidence_source_line": "super().__init__(",
+            "target_location": "httpx/_client.py:189",
+            "target_def_line": "def __init__(",
+            "verdict": "CORRECT",
+            "reason": "MRO verified: Client.__init__ resolves to httpx._client.BaseClient.__init__"
+          },
+          {
+            "source_symbol": "httpx._models.Request.__init__",
+            "target_symbol": "httpx._models.Headers",
+            "relation_type": "CALLS",
+            "target_name": "Headers",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "LOCAL_LEXICAL",
+            "heuristic_weight": 0.95,
+            "evidence_location": "httpx/_models.py:400",
+            "evidence_source_line": "self.headers = Headers(headers)",
+            "target_location": "httpx/_models.py:139",
+            "target_def_line": "class Headers(typing.MutableMapping[str, str]):",
+            "verdict": "CORRECT",
+            "reason": "same-file lexical definition at httpx/_models.py:139"
+          },
+          {
+            "source_symbol": "httpx._auth.DigestAuth.auth_flow",
+            "target_symbol": "httpx._auth.DigestAuth._build_auth_header",
+            "relation_type": "CALLS",
+            "target_name": "self._build_auth_header",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "SELF_METHOD",
+            "heuristic_weight": 0.85,
+            "evidence_location": "httpx/_auth.py:217",
+            "evidence_source_line": "request.headers[\"Authorization\"] = self._build_auth_header(",
+            "target_location": "httpx/_auth.py:255",
+            "target_def_line": "def _build_auth_header(",
+            "verdict": "CORRECT",
+            "reason": "lexical method receiver verified on DigestAuth"
+          },
+          {
+            "source_symbol": "tests.test_auth.test_digest_auth_with_401_nonce_counting",
+            "target_symbol": "httpx._auth.Auth.sync_auth_flow",
+            "relation_type": "CALLS",
+            "target_name": "auth.sync_auth_flow",
+            "resolution_status": "CANDIDATE",
+            "resolution_method": "UNIQUE_GLOBAL_HEURISTIC",
+            "heuristic_weight": 0.45,
+            "evidence_location": "tests/test_auth.py:90",
+            "evidence_source_line": "flow = auth.sync_auth_flow(request)",
+            "target_location": "httpx/_auth.py:62",
+            "target_def_line": "def sync_auth_flow(",
+            "verdict": "UNVERIFIED",
+            "reason": "receiver type of `auth.sync_auth_flow` cannot be statically confirmed"
+          },
+          {
+            "source_symbol": "httpx._client.BaseClient._redirect_url",
+            "target_symbol": "httpx._urls.URL",
+            "relation_type": "CALLS",
+            "target_name": "URL",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "EXPLICIT_IMPORT",
+            "heuristic_weight": 0.9,
+            "evidence_location": "httpx/_client.py:524",
+            "evidence_source_line": "url = URL(location)",
+            "target_location": "httpx/_urls.py:15",
+            "target_def_line": "class URL:",
+            "verdict": "CORRECT",
+            "reason": "explicit import verified: from httpx._urls import URL"
+          },
+          {
+            "source_symbol": "httpx._models.Headers.__eq__",
+            "target_symbol": "httpx._models.Headers",
+            "relation_type": "CALLS",
+            "target_name": "Headers",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "LOCAL_LEXICAL",
+            "heuristic_weight": 0.95,
+            "evidence_location": "httpx/_models.py:358",
+            "evidence_source_line": "other_headers = Headers(other)",
+            "target_location": "httpx/_models.py:139",
+            "target_def_line": "class Headers(typing.MutableMapping[str, str]):",
+            "verdict": "CORRECT",
+            "reason": "same-file lexical definition at httpx/_models.py:139"
+          },
+          {
+            "source_symbol": "httpx._auth.DigestAuth._build_auth_header",
+            "target_symbol": "httpx._auth.DigestAuth._resolve_qop",
+            "relation_type": "CALLS",
+            "target_name": "self._resolve_qop",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "SELF_METHOD",
+            "heuristic_weight": 0.85,
+            "evidence_location": "httpx/_auth.py:278",
+            "evidence_source_line": "qop = self._resolve_qop(challenge.qop, request=request)",
+            "target_location": "httpx/_auth.py:329",
+            "target_def_line": "def _resolve_qop(self, qop: bytes | None, request: Request) -> bytes | None:",
+            "verdict": "CORRECT",
+            "reason": "lexical method receiver verified on DigestAuth"
+          },
+          {
+            "source_symbol": "httpx._client.Client._send_handling_auth",
+            "target_symbol": "httpx._auth.Auth.sync_auth_flow",
+            "relation_type": "CALLS",
+            "target_name": "auth.sync_auth_flow",
+            "resolution_status": "CANDIDATE",
+            "resolution_method": "UNIQUE_GLOBAL_HEURISTIC",
+            "heuristic_weight": 0.45,
+            "evidence_location": "httpx/_client.py:937",
+            "evidence_source_line": "auth_flow = auth.sync_auth_flow(request)",
+            "target_location": "httpx/_auth.py:62",
+            "target_def_line": "def sync_auth_flow(",
+            "verdict": "CORRECT",
+            "reason": "MRO verified: receiver Auth resolves `sync_auth_flow` to Auth.sync_auth_flow"
+          },
+          {
+            "source_symbol": "httpx._client.BaseClient.__init__",
+            "target_symbol": "httpx._urls.URL",
+            "relation_type": "CALLS",
+            "target_name": "URL",
+            "resolution_status": "RESOLVED",
+            "resolution_method": "EXPLICIT_IMPORT",
+            "heuristic_weight": 0.9,
+            "evidence_location": "httpx/_client.py:206",
+            "evidence_source_line": "self._base_url = self._enforce_trailing_slash(URL(base_url))",
+            "target_location": "httpx/_urls.py:15",
+            "target_def_line": "class URL:",
+            "verdict": "CORRECT",
+            "reason": "explicit import verified: from httpx._urls import URL"
+          }
+        ]
+      },
+      "cases": [
+        {
+          "id": "httpx-01",
+          "category": "逻辑",
+          "intent": "CODE_QA",
+          "answerability": "ANSWERABLE",
+          "g2_context_chunks": 10,
+          "g2_context_tokens": 1959,
+          "g3_expanded_count": 1,
+          "g3_context_chunks": 11,
+          "g3_context_tokens": 3573,
+          "core6_g2_chunks": 6,
+          "core6_g3_chunks": 7,
+          "focused_repomap_tokens": 1483,
+          "focused_repomap_rendered_files": 7,
+          "focus_symbols": [
+            "_merge_url",
+            "test_merge_relative_url_with_encoded_slashes",
+            "test_merge_relative_url_with_dotted_path",
+            "test_merge_relative_url_with_path",
+            "build_request"
+          ],
+          "G2_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_full_pack": {
+            "file_recall_in_pack": 1,
+            "symbol_recall_in_pack": 1,
+            "span_recall_in_pack": 1,
+            "mrr_in_pack": 1.0
+          },
+          "G2_core6_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_core6_graph_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "repomap_rendered_file_recall": {
+            "global": 0,
+            "personalized": 1
+          }
+        },
+        {
+          "id": "httpx-02",
+          "category": "跨文件",
+          "intent": "CALL_FLOW",
+          "answerability": "ANSWERABLE",
+          "g2_context_chunks": 10,
+          "g2_context_tokens": 3505,
+          "g3_expanded_count": 9,
+          "g3_context_chunks": 12,
+          "g3_context_tokens": 4353,
+          "core6_g2_chunks": 6,
+          "core6_g3_chunks": 10,
+          "focused_repomap_tokens": 1496,
+          "focused_repomap_rendered_files": 7,
+          "focus_symbols": [
+            "build_request",
+            "_merge_queryparams",
+            "request",
+            "send",
+            "merge"
+          ],
+          "G2_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_full_pack": {
+            "file_recall_in_pack": 1,
+            "symbol_recall_in_pack": 1,
+            "span_recall_in_pack": 1,
+            "mrr_in_pack": 1.0
+          },
+          "G2_core6_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_core6_graph_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "repomap_rendered_file_recall": {
+            "global": 0.5,
+            "personalized": 1
+          }
+        },
+        {
+          "id": "httpx-03",
+          "category": "逻辑",
+          "intent": "CODE_QA",
+          "answerability": "ANSWERABLE",
+          "g2_context_chunks": 10,
+          "g2_context_tokens": 5430,
+          "g3_expanded_count": 2,
+          "g3_context_chunks": 12,
+          "g3_context_tokens": 6108,
+          "core6_g2_chunks": 6,
+          "core6_g3_chunks": 8,
+          "focused_repomap_tokens": 1488,
+          "focused_repomap_rendered_files": 8,
+          "focus_symbols": [
+            "_redirect_method",
+            "has_redirect_location",
+            "_redirect_stream",
+            "test_redirects",
+            "_redirect_headers"
+          ],
+          "G2_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_full_pack": {
+            "file_recall_in_pack": 1,
+            "symbol_recall_in_pack": 1,
+            "span_recall_in_pack": 1,
+            "mrr_in_pack": 1.0
+          },
+          "G2_core6_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_core6_graph_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "repomap_rendered_file_recall": {
+            "global": 0,
+            "personalized": 1
+          }
+        },
+        {
+          "id": "httpx-04",
+          "category": "逻辑",
+          "intent": "CODE_QA",
+          "answerability": "ANSWERABLE",
+          "g2_context_chunks": 10,
+          "g2_context_tokens": 2869,
+          "g3_expanded_count": 9,
+          "g3_context_chunks": 12,
+          "g3_context_tokens": 3204,
+          "core6_g2_chunks": 6,
+          "core6_g3_chunks": 10,
+          "focused_repomap_tokens": 1499,
+          "focused_repomap_rendered_files": 8,
+          "focus_symbols": [
+            "_redirect_headers",
+            "test_event_hooks_with_redirect",
+            "test_cross_domain_redirect_with_auth_header",
+            "test_same_domain_redirect",
+            "test_cross_domain_https_redirect_with_auth_header"
+          ],
+          "G2_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_full_pack": {
+            "file_recall_in_pack": 1,
+            "symbol_recall_in_pack": 1,
+            "span_recall_in_pack": 1,
+            "mrr_in_pack": 1.0
+          },
+          "G2_core6_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_core6_graph_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "repomap_rendered_file_recall": {
+            "global": 0,
+            "personalized": 1
+          }
+        },
+        {
+          "id": "httpx-05",
+          "category": "定位",
+          "intent": "SYMBOL_LOOKUP",
+          "answerability": "ANSWERABLE",
+          "g2_context_chunks": 9,
+          "g2_context_tokens": 5166,
+          "g3_expanded_count": 2,
+          "g3_context_chunks": 11,
+          "g3_context_tokens": 5352,
+          "core6_g2_chunks": 6,
+          "core6_g3_chunks": 10,
+          "focused_repomap_tokens": 1487,
+          "focused_repomap_rendered_files": 8,
+          "focus_symbols": [
+            "raise_for_status",
+            "test_raise_for_status",
+            "HTTPStatusError",
+            "HTTPError",
+            "TooManyRedirects"
+          ],
+          "G2_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_full_pack": {
+            "file_recall_in_pack": 1,
+            "symbol_recall_in_pack": 1,
+            "span_recall_in_pack": 1,
+            "mrr_in_pack": 1.0
+          },
+          "G2_core6_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_core6_graph_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "repomap_rendered_file_recall": {
+            "global": 1,
+            "personalized": 1
+          }
+        },
+        {
+          "id": "httpx-06",
+          "category": "定位",
+          "intent": "SYMBOL_LOOKUP",
+          "answerability": "ANSWERABLE",
+          "g2_context_chunks": 10,
+          "g2_context_tokens": 2838,
+          "g3_expanded_count": 5,
+          "g3_context_chunks": 12,
+          "g3_context_tokens": 3362,
+          "core6_g2_chunks": 6,
+          "core6_g3_chunks": 10,
+          "focused_repomap_tokens": 1485,
+          "focused_repomap_rendered_files": 7,
+          "focus_symbols": [
+            "__init__",
+            "__repr__",
+            "Timeout",
+            "as_dict",
+            "test_timeout_all_parameters_set"
+          ],
+          "G2_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_full_pack": {
+            "file_recall_in_pack": 1,
+            "symbol_recall_in_pack": 1,
+            "span_recall_in_pack": 1,
+            "mrr_in_pack": 1.0
+          },
+          "G2_core6_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_core6_graph_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "repomap_rendered_file_recall": {
+            "global": 1,
+            "personalized": 1
+          }
+        },
+        {
+          "id": "httpx-07",
+          "category": "逻辑",
+          "intent": "CODE_QA",
+          "answerability": "ANSWERABLE",
+          "g2_context_chunks": 10,
+          "g2_context_tokens": 3763,
+          "g3_expanded_count": 5,
+          "g3_context_chunks": 12,
+          "g3_context_tokens": 4266,
+          "core6_g2_chunks": 6,
+          "core6_g3_chunks": 10,
+          "focused_repomap_tokens": 1497,
+          "focused_repomap_rendered_files": 6,
+          "focus_symbols": [
+            "_send_handling_redirects",
+            "_send_handling_auth",
+            "send",
+            "_redirect_stream",
+            "test_async_next_request"
+          ],
+          "G2_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_full_pack": {
+            "file_recall_in_pack": 1,
+            "symbol_recall_in_pack": 1,
+            "span_recall_in_pack": 1,
+            "mrr_in_pack": 1.0
+          },
+          "G2_core6_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_core6_graph_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "repomap_rendered_file_recall": {
+            "global": 0,
+            "personalized": 1
+          }
+        },
+        {
+          "id": "httpx-08",
+          "category": "跨文件",
+          "intent": "CALL_FLOW",
+          "answerability": "ANSWERABLE",
+          "g2_context_chunks": 10,
+          "g2_context_tokens": 3918,
+          "g3_expanded_count": 5,
+          "g3_context_chunks": 12,
+          "g3_context_tokens": 5632,
+          "core6_g2_chunks": 6,
+          "core6_g3_chunks": 10,
+          "focused_repomap_tokens": 1498,
+          "focused_repomap_rendered_files": 7,
+          "focus_symbols": [
+            "_redirect_url",
+            "join",
+            "ParseResult",
+            "urlparse",
+            "copy_with"
+          ],
+          "G2_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_context_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_full_pack": {
+            "file_recall_in_pack": 1,
+            "symbol_recall_in_pack": 1,
+            "span_recall_in_pack": 1,
+            "mrr_in_pack": 1.0
+          },
+          "G2_core6_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "G3_core6_graph_at_10": {
+            "file_recall_at_10": 1,
+            "symbol_recall_at_10": 1,
+            "span_recall_at_10": 1,
+            "mrr_at_10": 1.0
+          },
+          "repomap_rendered_file_recall": {
+            "global": 0.5,
+            "personalized": 1
+          }
+        },
+        {
+          "id": "httpx-09",
+          "category": "无答案",
+          "intent": "CODE_QA",
+          "answerability": "UNANSWERABLE",
+          "g2_context_chunks": 8,
+          "g2_context_tokens": 7779,
+          "g3_expanded_count": 0,
+          "g3_context_chunks": 8,
+          "g3_context_tokens": 7779,
+          "core6_g2_chunks": 6,
+          "core6_g3_chunks": 6,
+          "focused_repomap_tokens": 1470,
+          "focused_repomap_rendered_files": 7,
+          "focus_symbols": [
+            "__version__",
+            "test_proxies"
+          ]
+        },
+        {
+          "id": "httpx-10",
+          "category": "无答案",
+          "intent": "CODE_QA",
+          "answerability": "UNANSWERABLE",
+          "g2_context_chunks": 9,
+          "g2_context_tokens": 7352,
+          "g3_expanded_count": 4,
+          "g3_context_chunks": 12,
+          "g3_context_tokens": 7859,
+          "core6_g2_chunks": 6,
+          "core6_g3_chunks": 7,
+          "focused_repomap_tokens": 1484,
+          "focused_repomap_rendered_files": 9,
+          "focus_symbols": [
+            "test_download",
+            "mounted"
+          ]
+        }
+      ]
+    }
+  ]
+}

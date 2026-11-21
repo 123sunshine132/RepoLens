@@ -72,7 +72,7 @@ def main():
         )
         assert source["content"]
         repo_map = call("GET", f"/repositories/{rid}/repo-map?build_id={bid}")
-        assert repo_map["symbols"] and repo_map["kind"] == "static"
+        assert repo_map["symbols"] and repo_map["kind"] in {"static", "pagerank"}
         evaluation = call(
             "POST",
             f"/repositories/{rid}/versions/{vid}/reindex",

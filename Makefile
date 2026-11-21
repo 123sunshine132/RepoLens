@@ -34,12 +34,15 @@ backend-lint:
 frontend-check:
 	cd frontend && npm audit --audit-level=high && npm run typecheck && npm run build
 
-.PHONY: verify-phase1 verify-phase2 backend-integration
+.PHONY: verify-phase1 verify-phase2 verify-phase3 backend-integration
 verify-phase1:
 	python3 infra/verify_phase1_runtime.py
 
 verify-phase2:
 	python3 infra/verify_phase2_runtime.py
+
+verify-phase3:
+	python3 infra/verify_phase3_runtime.py --reuse-builds
 
 backend-integration:
 	@test -n "$(DATABASE_URL)" || (echo "Set DATABASE_URL to a dedicated test database"; exit 1)

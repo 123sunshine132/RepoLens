@@ -58,6 +58,15 @@ class Settings(BaseSettings):
     fusion_top_k: Annotated[int, Field(gt=0)] = 20
     reranker_top_n: Annotated[int, Field(gt=0)] = 10
 
+    # Code Graph & RepoMap & Context Budgets
+    graph_max_depth: Annotated[int, Field(gt=0)] = 1
+    graph_max_neighbors: Annotated[int, Field(gt=0)] = 10
+    graph_max_seeds: Annotated[int, Field(gt=0)] = 3
+    relation_page_limit: Annotated[int, Field(gt=0)] = 20
+    repo_map_token_budget: Annotated[int, Field(gt=0)] = 1500
+    context_token_budget: Annotated[int, Field(gt=0)] = 8000
+    context_max_chunks: Annotated[int, Field(gt=0)] = 12
+
     # PostgreSQL
     database_url: str = "postgresql+asyncpg://repolens:repolens@localhost:5432/repolens"
 

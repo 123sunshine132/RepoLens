@@ -1,6 +1,6 @@
 """Repository/build lifecycle and immutable source browsing."""
 
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Query
@@ -10,7 +10,7 @@ from sqlalchemy.dialects.postgresql import insert
 
 from app.core.config import get_settings
 from app.core.exceptions import AppError
-from app.db.models import File, IndexBuild, IndexJob, Repository, RepositoryVersion, Symbol, now
+from app.db.models import IndexBuild, IndexJob, Repository, RepositoryVersion, now
 from app.db.session import get_session_factory
 from app.indexing.lifecycle import dispatch
 from app.ingestion.github_loader import normalize_url, resolve_ref, safe_path, source_lines
@@ -55,6 +55,7 @@ async def new_build(db, version: RepositoryVersion, options: BuildRequest | None
         version_id=version.id,
         build_no=number + 1,
         purpose=options.purpose,
+        parser_version="v1.3-phase3.5",
         chunk_strategy=options.chunk_strategy,
         qdrant_collection=f"{settings.qdrant_collection_prefix}{build_id.hex}",
         embedding_model=settings.embedding_model,
@@ -126,8 +127,10 @@ async def import_repository(body: ImportRequest):
                 .order_by(IndexJob.created_at.desc())
                 .limit(1)
             )
-            if build.status == "PARSED" and not body.parse_only and (
-                job is None or job.status not in {"QUEUED", "RUNNING"}
+            if (
+                build.status == "PARSED"
+                and not body.parse_only
+                and (job is None or job.status not in {"QUEUED", "RUNNING"})
             ):
                 job = IndexJob(id=uuid4(), build_id=build.id, kind="VECTOR_ONLY", stage="EMBEDDING")
                 db.add(job)
@@ -350,27 +353,29 @@ async def repo_map(
     repo_id: UUID,
     version_id: UUID | None = None,
     build_id: UUID | None = None,
+    focus_symbols: Annotated[list[str] | None, Query()] = None,
+    token_budget: Annotated[int | None, Query(ge=100, le=10000)] = None,
     limit: int = Query(200, ge=1, le=1000),
     offset: int = Query(0, ge=0),
 ):
+    from app.code_graph.repo_map import build_repo_map
+
     async with get_session_factory()() as db:
         version, build, _ = await resolve_source(db, repo_id, version_id, build_id)
         if build is None:
             raise AppError("BUILD_SELECTION_REQUIRED", "Select a parsed build explicitly.", 409)
-        items = (
-            await db.execute(
-                select(Symbol, File.path)
-                .join(File, Symbol.file_id == File.id)
-                .where(Symbol.build_id == build.id)
-                .order_by(File.path, Symbol.start_byte)
-                .offset(offset)
-                .limit(limit + 1)
-            )
-        ).all()
-        return {
-            "version_id": version.id,
-            "build_id": build.id,
-            "kind": "static",
-            "has_more": len(items) > limit,
-            "symbols": [{"path": path, **record(sym)} for sym, path in items[:limit]],
-        }
+        vid, bid = version.id, build.id
+    effective_budget = (
+        min(token_budget, get_settings().repo_map_token_budget)
+        if token_budget is not None
+        else get_settings().repo_map_token_budget
+    )
+    result = await build_repo_map(
+        vid,
+        bid,
+        focus_symbols=focus_symbols,
+        token_budget=effective_budget,
+        limit=limit,
+        offset=offset,
+    )
+    return result.model_dump()

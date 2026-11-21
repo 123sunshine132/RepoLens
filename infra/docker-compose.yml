@@ -47,6 +47,8 @@ services:
     build:
       context: ../backend
       dockerfile: Dockerfile
+      args:
+        UV_INDEX_URL: ${UV_INDEX_URL:-}
     restart: unless-stopped
     env_file:
       - path: ../.env
@@ -80,6 +82,8 @@ services:
     build:
       context: ../backend
       dockerfile: Dockerfile
+      args:
+        UV_INDEX_URL: ${UV_INDEX_URL:-}
     restart: unless-stopped
     command: ["celery", "-A", "worker.celery_app:celery_app", "worker", "--loglevel=info"]
     env_file:
@@ -106,6 +110,8 @@ services:
     build:
       context: ../backend
       dockerfile: Dockerfile
+      args:
+        UV_INDEX_URL: ${UV_INDEX_URL:-}
     restart: unless-stopped
     command: ["python", "-m", "worker.maintenance"]
     env_file:

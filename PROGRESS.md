@@ -7,13 +7,14 @@
 | Phase 0 | 工程初始化与基础设施 | `ACCEPTED` | 2026-11-15 | `见 git log` | [phase_0_guide.md](docs/walkthroughs/phase_0_guide.md) |
 | Phase 1 | 双层存储、可靠任务与解析切分 | `ACCEPTED` | 2026-11-15 | `见 git log` | [phase_1_guide.md](docs/walkthroughs/phase_1_guide.md) |
 | Phase 2 | 混合检索、Reranker 与 20 题早期评测 | `ACCEPTED` | 2026-11-21 | `见 git log` | [phase_2_guide.md](docs/walkthroughs/phase_2_guide.md) |
-| Phase 3 | 作用域 Code Graph、RepoMap 与 Context Builder | `NOT_STARTED` | - | - | - |
+| Phase 3 | 作用域 Code Graph、RepoMap 与 Context Builder | `ACCEPTED` | 2026-11-22 | `见 git log` | [phase_3_guide.md](docs/walkthroughs/phase_3_guide.md) |
 | Phase 4 | LangGraph Agent、强校验、SSE 与最小闭环 | `NOT_STARTED` | - | - | - |
 | Phase 5 | 完整 Next.js 产品工作台与全栈打磨 | `NOT_STARTED` | - | - | - |
 | Phase 6 | Langfuse、100 题评测、G0~G4 消融与交付 | `NOT_STARTED` | - | - | - |
 
 ## 2. 已固化的运行与验证命令（接手必看）
 
+- **Phase 3 真实图扩展评测**：`make verify-phase3`（[运行脚本](infra/verify_phase3_runtime.py#L1355)）
 - **Phase 2 真实检索基线**：`make verify-phase2`（[运行脚本](infra/verify_phase2_runtime.py#L275)）
 - **Docker Compose 配置语法校验**：`docker compose -f infra/docker-compose.yml config -q`
 - **Phase 1 真实导入验收**：`make verify-phase1`（[验收脚本](infra/verify_phase1_runtime.py)）
@@ -100,3 +101,59 @@
 | G0 固定窗口 Dense | 87.50% | 81.25% | 81.25% | 0.221007 |
 | G1 AST Dense | 93.75% | 79.17% | 79.17% | 0.579241 |
 | G2 AST 混合 + 精排 | 100.00% | 93.75% | 93.75% | 0.864583 |
+
+
+- **Phase 3 完成与验收（2026-11-21）**：
+  - 实现有限词法作用域防遮蔽分析（[scope_analyzer.py](backend/app/parser/scope_analyzer.py)）与跨文件关系抽取（[relation_extractor.py](backend/app/parser/relation_extractor.py)）：覆盖形参/局部赋值/`for`/`with`/`except`/嵌套闭包遮蔽、`src/` 布局与一层 `__init__.py` 重导出、六档启发式权重及 `TESTS` 边，并在 [parse_snapshot](backend/app/indexing/pipeline.py#L215-L265) 持久化至 `file_imports` 与 `symbol_edges`（`parser_version = v1.3-phase3`）。
+  - 实现 NetworkX 加权幂迭代全局/个性化 PageRank RepoMap（[repo_map.py](backend/app/code_graph/repo_map.py)，严控 `REPO_MAP_TOKEN_BUDGET=1500`）、符号与分页关系 API（[symbols.py](backend/app/api/v1/symbols.py)，硬上限 `RELATION_PAGE_LIMIT=20`）、意图驱动 1 跳受限图扩展（[graph_search.py](backend/app/code_graph/graph_search.py#L336-L461)）与前置多段区间 Context Builder（[context_builder.py](backend/app/retrieval/context_builder.py)，严控 `8000` Tokens / `12` Chunks）。
+  - 后端全量测试 **90 passed**（含 4 项 Phase 3 单元 + 1 项端到端图持久化/分页/G3 集成测试），Ruff 通过，Pyright **0 errors**，`alembic check` 无漂移。
+  - 在 `repolens-phase2` 实测重建并验证 Typer（`b5a67d1c-7fae-432a-9e5a-2d259d6d22d0`，1,870 导入 / 6,213 符号边）与 HTTPX（`43d3187d-6f2a-4fb8-a55b-1561da43f490`，434 导入 / 4,639 符号边）；20 题 Mini Dev 上 G3 `ContextPack` 将整体 `Symbol Recall@10` 从 `93.75%` 提升至 `100.00%`（所有上下文 `3,204~7,859 <= 8,000` Tokens）。详实记录见 [实测报告](docs/evaluations/phase3_g2_vs_g3.json)、[解析与代码图手册](docs/handbook/01_parsing_and_code_graph.md) 与 [Phase 3 导读](docs/walkthroughs/phase_3_guide.md)。
+
+- **Phase 3 Review 修复与复测（2026-11-21）**：
+  - 重新打开 Phase 3 验收（状态调整为 `WAITING_HUMAN_REVIEW`），逐项修复 5 条 Review 发现（2×P1、3×P2）：
+    1. **[P1] 局部/模块赋值覆盖导入的遮蔽修复**：[scope_analyzer.py](backend/app/parser/scope_analyzer.py#L183-L296) 将非导入绑定与局部导入分离，`rebound = params | local_bindings` 先清退被覆盖的局部/外层导入与嵌套定义并加入 `shadowed_names`；同时处理模块级重绑定（[relation_extractor.py](backend/app/parser/relation_extractor.py#L618-L682)）。
+    2. **[P1] 超长行 `line_span_part` 字节边界保护**：[context_builder.py](backend/app/retrieval/context_builder.py#L184-L345) 新增 `_render_line_span_part` 与 `partial_line`，前置类头时仅从快照读取类声明行，绝不把 `line_span_part` 扩回整行或破坏 `byte_range`，且不再让同行不同字节切片相互去重吞并。
+    3. **[P2] 点分模块导入与多段属性链解析**：[relation_extractor.py](backend/app/parser/relation_extractor.py#L422-L853) 保留 `import pkg.sub` 实际目标模块（`FileImport.target_file_id` 与 `IMPORTS_SYMBOL` 指向 `pkg/sub.py`）和根包名 `pkg`，并支持任意深度属性链 `pkg.sub.work()`、`pkg.sub.Worker.run()` 及同文件多子模块导入，同时仍受 `pkg` 遮蔽拦截。
+    4. **[P2] G2/G3 同源同口径评测与个性化 RepoMap**：[hybrid.py](backend/app/retrieval/hybrid.py#L34-L410) 增加 `build_context`、`max_context_chunks` 并在 `expand_graph=True` 时基于同一批精排命中返回 `baseline_context_pack` 与 `context_pack`；[verify_phase3_runtime.py](infra/verify_phase3_runtime.py#L637-L945) 严格切片 `[:10]` 评估同源 Top-10、限槽 Top-10（`top_k=6` + 图扩展 `<=10`）、独立标注 `G3_full_pack`（`*_in_pack`），并实测查询聚焦 Personalized PageRank RepoMap。
+    5. **[P2] 锁定源码逐条核验的图边分层抽检**：[verify_phase3_runtime.py](infra/verify_phase3_runtime.py#L367-L634) 对 Typer 与 HTTPX（`parser_version = v1.3-phase3.1`，builds `f3d8a818-5a61-4c85-9fb2-39d0f9a5951c` / `93a17164-3627-498c-a524-718224c151db`）跨全部 6 类解析方法分层抽取 50 条边并对照锁定 Git Blob 核验，准确率 **50 / 50 (100.0%)**（`EXPLICIT_IMPORT` 12/12、`LOCAL_LEXICAL` 11/11、`SELF_METHOD` 10/10、`INIT_REEXPORT` 6/6、`INHERITED_CANDIDATE` 6/6、`UNIQUE_GLOBAL_HEURISTIC` 5/5）。
+  - 复测实测汇总（[最新报告](docs/evaluations/phase3_g2_vs_g3.json)）：严格同源 `top_k=10` 下 `G2_context_at_10` 与 `G3_context_at_10` 持平（全集 `100% / 93.75% / 93.75% / 0.864583`，跨文件 4 题均已达 `100%` 天花板）；限槽 Top-10（`top_k=6, max_chunks=10`）下 `Symbol Recall@10` 由 `90.63%` 升至 `96.88%`（`+6.25 pp`）；查询聚焦个性化 RepoMap 将金标文件覆盖率从 `87.50%` 升至 `100.00%`（跨文件 4 题 `50.00% -> 100.00%`，全部 `<= 1,500` Tokens）。
+  - 回归门禁：后端新增 3 项单元回归与 G2/G3 接口对照断言后全量 **93 passed**，Ruff 通过，Pyright **0 errors**，`alembic check` 无漂移，重建 `repolens-phase2` 服务后 `verify_phase1_runtime.py` 与 `verify_phase3_runtime.py` 全部实测通过。等待人工复核确认后再进入 Phase 4。
+
+- **Phase 3 二轮 Review 修复与复测（2026-11-21）**：
+  - 基于提交 `17b5eb8` 逐项修复二轮 Review 全部 5 项发现（1×P1、4×P2），继续保持 `WAITING_HUMAN_REVIEW`：
+    1. **[P1] 点分导入绕过同名别名绑定**：[scope_analyzer.py](backend/app/parser/scope_analyzer.py#L214-L300) 与 [relation_extractor.py](backend/app/parser/relation_extractor.py#L573-L866) 在同名别名重绑定（如 `import pkg.sub; import other as pkg`）时清除过期的 `pkg.*` 点分条目，并在 `resolve_dotted_expr` 中先确定当前作用域中 `pkg` 的最终绑定再决定是否查找点分子模块表；补齐模块级、函数级与嵌套闭包回归测试（[test_phase3_code_graph.py](backend/tests/unit/test_phase3_code_graph.py#L626-L686)），保留普通点分及同根包多子模块导入。
+    2. **[P2] ContextPack `max_context_chunks` 上限钳位**：[hybrid.py](backend/app/retrieval/hybrid.py#L362-L370) 与 [context_builder.py](backend/app/retrieval/context_builder.py#L230-L240) 双层钳位至 `<= CONTEXT_MAX_CHUNKS=12`，请求值只允许收紧；单元测试与 API 集成测试覆盖默认 12、超限 20→12、主动缩至 10 三态（[test_phase3_graph_api.py](backend/tests/integration/test_phase3_graph_api.py#L223-L279)）。
+    3. **[P2] RepoMap `token_budget` 上限钳位**：[repositories.py](backend/app/api/v1/repositories.py#L368-L381) 与 [repo_map.py](backend/app/code_graph/repo_map.py#L251-L259) 双层钳位至 `<= REPO_MAP_TOKEN_BUDGET=1500`，并在集成测试与 Typer/HTTPX 真实构建上验证传入 `token_budget=10000` 后实际渲染均严控在 `<= 1,500` Tokens（Typer `1,479`、HTTPX `1,488`）。
+    4. **[P2] RepoMap 文件覆盖率统一按 `rendered_map` 展示文件计分**：[verify_phase3_runtime.py](infra/verify_phase3_runtime.py#L890-L942) 与 [主循环](infra/verify_phase3_runtime.py#L1200-L1242) 对全局与个性化 RepoMap 统一采用 `token_budget=1500` 并严格按 `rendered_map` 实际展示的 `## <path>` 计分；实测整体由 **62.50% → 96.88%**（`+34.38 pp`）、跨文件 4 题由 **50.00% → 87.50%**（`+37.50 pp`），与二轮线上复算完全一致。
+    5. **[P2] 图边抽检 AST 接收者/继承链核验与三态判定**：[verify_phase3_runtime.py](infra/verify_phase3_runtime.py#L698-L915) 引入 `CORRECT / INCORRECT / UNVERIFIED` 三态核验，对照锁定源码校验调用接收者类与 AST 继承链，补齐拒绝 `Real().work() -> Other.work` 错边及标记动态接收者 `UNVERIFIED` 的单元测试（[test_phase3_code_graph.py](backend/tests/unit/test_phase3_code_graph.py#L708-L844)）。
+  - 复测实测汇总（`parser_version = v1.3-phase3.2`，builds `46e5d546-fe76-4572-8304-8e168e9e829f` / `c2b1f0b2-2845-4d1d-8b80-e2b6c157be33`，见 [phase3_g2_vs_g3.json](docs/evaluations/phase3_g2_vs_g3.json)）：
+    - 50 条分层图边抽检：**47 CORRECT / 0 INCORRECT / 3 UNVERIFIED**（已确认样本准确率 `47/47 = 100.0%`，总体确认率 `47/50 = 94.0%`；`RESOLVED` 39/39，`INHERITED_CANDIDATE` 6/6，`UNIQUE_GLOBAL_HEURISTIC` 2 CORRECT / 0 INCORRECT / 3 UNVERIFIED）。
+    - 同源 Top-10 对照保持不变：整体 `G2_context_at_10` / `G3_context_at_10` 均为 `100.00% / 93.75% / 93.75% / 0.864583`；跨文件 4 题均为 `100.00% / 100.00% / 100.00% / 0.833333`；限槽 Top-10（`top_k=6, max_chunks=10`）整体 `Symbol Recall@10` 由 `90.63% → 96.88%`（跨文件 `87.50% → 87.50%`）。
+  - 回归门禁：WSL 独立测试库全量 **96 passed**（68 单元 + 28 集成），Ruff 全通过，Pyright **0 errors**，`alembic check` 无漂移，`git diff --check` 通过。等待人工终审后进入 Phase 4。
+
+- **Phase 3 三轮 Review 修复与复测（2026-11-21）**：
+  - 基于提交 `3bf672c` 逐项修复三轮 Review 全部 3 项发现（1×P1、2×P2），继续保持 `WAITING_HUMAN_REVIEW`：
+    1. **[P1] 多层闭包由近到远查找**：[scope_analyzer.py](backend/app/parser/scope_analyzer.py#L224-L355) 新增有序外层函数闭包链 `enclosing_scope_ids`（跳过类体）与本层遮蔽集 `own_shadowed_names`；[relation_extractor.py](backend/app/parser/relation_extractor.py#L673-L905) 改为由近到远逐层解析裸标识符与属性链根名，补齐“较近导入遮蔽较远定义”与“较近定义遮蔽较远导入”回归测试（[test_phase3_code_graph.py](backend/tests/unit/test_phase3_code_graph.py#L851-L926)）。
+    2. **[P2] 多继承 Python C3 MRO 方法解析与图边抽检**：[relation_extractor.py](backend/app/parser/relation_extractor.py#L611-L672) 与 [verify_phase3_runtime.py](infra/verify_phase3_runtime.py#L522-L625) 统一实现 Python C3 线性化并保留基类声明槽位；对 `C(A, B)`（`A(ABase)`）正确解析至 `ABase.work`，多继承含未解析基类时保守保留 `UNRESOLVED` / `UNVERIFIED`，并补齐单测验证抽检器拒绝错连至 `B.work` 的边（[test_phase3_code_graph.py](backend/tests/unit/test_phase3_code_graph.py#L929-L1067)）。
+    3. **[P2] Context Builder 合并超预算回退保核心证据**：[context_builder.py](backend/app/retrieval/context_builder.py#L249-L396) 改为按优先级在线预算装配，仅当合并后的整包仍 `<= budget` 时才提交相邻片段合并，超限时无损保留原核心证据与精确 `source_spans`；补齐默认 `8,000` Token 下 9 核心块 + 相邻图邻居回退回归测试（[test_phase3_code_graph.py](backend/tests/unit/test_phase3_code_graph.py#L1070-L1147)）。
+  - 复测实测汇总（`parser_version = v1.3-phase3.3`，Typer `db19f1f2-e2ac-4620-ba90-d292c803cdd5` 1,870 导入 / 6,171 边；HTTPX `4b9623af-bb92-4d89-9ead-7aa13f74c8a4` 434 导入 / 4,613 边，见 [phase3_g2_vs_g3.json](docs/evaluations/phase3_g2_vs_g3.json)）：
+    - 50 条分层图边 C3 MRO 三态核验：**47 CORRECT / 0 INCORRECT / 3 UNVERIFIED**（已确认样本准确率 `47/47 = 100.0%`，总体静态确认率 `47/50 = 94.0%`；`RESOLVED` 39/39，`INHERITED_CANDIDATE` 6/6，`UNIQUE_GLOBAL_HEURISTIC` 2 CORRECT / 0 INCORRECT / 3 UNVERIFIED）。
+    - 20 题 Mini Dev（16 可答 / 4 跨文件）：严格同源 Top-10（`top_k=10`）整体 `G2/G3` 均为 `100.00% / 93.75% / 93.75% / 0.864583`、跨文件 4 题均为 `100.00% / 100.00% / 100.00% / 0.833333`；限槽 Top-10（`top_k=6, max_chunks=10`）整体 Symbol Recall `90.63% → 96.88%`（跨文件 `87.50% → 87.50%`）；RepoMap `rendered_map` 文件覆盖率（1,500 预算）整体 `62.50% → 96.88%`、跨文件 `50.00% → 87.50%`。
+  - 回归门禁：WSL 独立测试库全量 **99 passed**（71 单元 + 28 集成），Ruff 全通过，Pyright **0 errors**，`alembic check` 无漂移，`git diff --check` 通过。等待人工终审后进入 Phase 4。
+
+- **Phase 3 四轮 Review 修复与复测（2026-11-21）**
+  1. **[P1] 跨文件重绑定**。显式导入、模块属性与一层包重导出先检查目标模块的绑定，避免把动态值连回旧定义。[关系解析](backend/app/parser/relation_extractor.py#L354-L494) · [回归测试](backend/tests/unit/test_phase3_code_graph.py#L1151-L1201)
+  2. **[P1] 方法接收者**。`self` 和 `cls` 只有在词法上指向未重绑定的实际接收者时才按所属类解析。[接收者提取](backend/app/parser/scope_analyzer.py#L99-L121) · [调用解析](backend/app/parser/relation_extractor.py#L1038-L1096) · [回归测试](backend/tests/unit/test_phase3_code_graph.py#L1204-L1268)
+  3. **[P2] 图扩展测试过滤**。`include_tests` 和 `only_tests` 在邻居截取前生效，`only_tests` 优先。[图扩展](backend/app/code_graph/graph_search.py#L463-L495) · [集成回归](backend/tests/integration/test_phase3_graph_api.py#L318)
+  4. **[P2] 装饰类声明头**。从快照定位类声明的实际起止行，覆盖多行基类列表。[上下文类头](backend/app/retrieval/hybrid.py#L224-L271) · [集成回归](backend/tests/integration/test_phase3_graph_api.py#L318)
+  5. **[P2] 固定窗口原文**。上下文保留 `fixed_window` 的 UTF-8 字节范围和原文，同一行的不同窗口各自保留。[上下文组包](backend/app/retrieval/context_builder.py#L248-L310) · [回归测试](backend/tests/unit/test_phase3_code_graph.py#L1271)
+  - `v1.3-phase3.4` 的两套评估构建均达到 `READY`。Typer `ade32a41-8470-4d52-a107-32713626531f` 有 1,870 条导入和 6,171 条符号边，HTTPX `d9478090-4ab2-4b0c-b9d5-23064fc1712f` 有 434 条导入和 4,611 条符号边。图边分层抽检 50 条，47 条正确、0 条错误、3 条无法静态确认。严格 Top-10 的整体 Symbol Recall 为 93.75% → 93.75%，限槽 Top-10 为 90.62% → 96.88%，完整 G3 证据包为 100.00%。 [评估报告](docs/evaluations/phase3_g2_vs_g3.json)
+  - WSL 验收通过 103 项测试（74 单元、29 集成），Ruff 与 Pyright 均通过，Alembic 无迁移漂移，`git diff --check` 通过。Phase 3 保持 `WAITING_HUMAN_REVIEW`。 [阶段导读](docs/walkthroughs/phase_3_guide.md)
+
+- **Phase 3 五轮 Review 修复与复测（2026-11-22）**
+  1. **模块绑定顺序**。同名导入与定义按模块内的绑定顺序解析。无法确认条件分支中最终绑定时，调用保留为 `UNRESOLVED`。[绑定顺序](backend/app/parser/relation_extractor.py#L362-L407) · [回归测试](backend/tests/unit/test_phase3_code_graph.py#L1305)
+  2. **接收者重绑定**。跟踪 `match` 的捕获名称以及嵌套函数通过 `nonlocal` 对对应外层绑定的写入。[作用域采集](backend/app/parser/scope_analyzer.py#L201-L347) · [回归测试](backend/tests/unit/test_phase3_code_graph.py#L1373)
+  3. **内置 `super`**。名称未被遮蔽时按 C3 MRO 解析。显式参数从指定类之后查找，动态接收者和未知锚点保留为 `UNRESOLVED`。[super 解析](backend/app/parser/relation_extractor.py#L1046-L1074) · [回归测试](backend/tests/unit/test_phase3_code_graph.py#L1456)
+  4. **图边核验**。通过证据行的准确调用表达式和 Python 符号表核对接收者，重新绑定的接收者归入 `UNVERIFIED`。[图边核验](infra/verify_phase3_runtime.py#L910-L1021) · [回归测试](backend/tests/unit/test_phase3_code_graph.py#L1505)
+  - `v1.3-phase3.5` 的两套评估构建均达到 `READY`。Typer `e9365a6f-4fd6-4ead-8862-ab02d8bce767` 有 1,870 条导入和 6,171 条符号边，HTTPX `bee35b3c-fdd4-41de-84d7-2ab3c50f7d72` 有 434 条导入和 4,611 条符号边。图边分层抽检 50 条，47 条正确、0 条错误、3 条无法静态确认。严格 Top-10 的整体 Symbol Recall 为 93.75% → 93.75%，限槽 Top-10 为 90.62% → 96.88%，完整 G3 证据包为 100.00%。 [评估报告](docs/evaluations/phase3_g2_vs_g3.json)
+  - WSL 独立复核通过 107 项测试（78 单元、29 集成），`ruff format --check` / `ruff check`（含 `infra/verify_phase3_runtime.py`）与 Pyright 均通过，Alembic 无迁移漂移，`git diff --check` 通过。人工已终审验收通过，Phase 3 标记为 `ACCEPTED`，准备进入 Phase 4。 [阶段导读](docs/walkthroughs/phase_3_guide.md)
