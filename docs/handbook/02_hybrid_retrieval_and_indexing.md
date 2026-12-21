@@ -1,41 +1,73 @@
-# 02 混合检索与向量构建
+# 02. 混合检索、向量构建与评测基线
 
-## 构建生命周期
+本文档说明按构建隔离的向量索引流程、Dense + Sparse BM25 混合检索与精排策略、HTTP 搜索接口以及锁定基准上的 G0–G3 对比数据。
 
-导入请求默认创建 `FULL` 任务。Worker 在 PostgreSQL 写入文件、符号和代码切片，再将切片写入构建独占的 Qdrant Collection。显式传入 `parse_only: true` 可让任务停在 `PARSED`。再次按同一提交发起默认导入时，旧 `PARSED` 构建会保留 `build_id` 并创建 `VECTOR_ONLY` 任务，直接读取既有切片。并发续接共享同一活动任务。 [导入与续接](../../backend/app/api/v1/repositories.py#L74) · [任务分流](../../backend/app/indexing/pipeline.py#L28)
+## 1. 索引构建与向量写入
 
-`locked_job` 按仓库、版本、构建、任务的顺序持锁。向量写入前检查 Worker 租约。最终事务比较 PostgreSQL 切片数和 Qdrant 精确点数，通过后才将构建标记为 `READY`。服务构建只有在构建序号更新时才会切换 `active_build_id`。`EVALUATION` 构建可以显式搜索，线上指针始终保留已有值。取消在仓库、版本、构建锁下将构建置为 `CANCELLED`，并批量取消该构建的活动任务。Worker 遇到 `Fenced` 会立即尝试清理终态构建的 Collection，巡检继续兜底并保留取消状态。 [锁顺序](../../backend/app/indexing/lifecycle.py#L21) · [取消](../../backend/app/api/v1/repositories.py#L220) · [Worker 清理](../../backend/app/indexing/pipeline.py#L28) · [巡检](../../backend/worker/maintenance.py#L31)
+- 导入请求默认创建 `FULL` 任务，在 PostgreSQL 写入文件、符号、关系与切片后，将切片写入构建独占的 Qdrant Collection。传入 `parse_only: true` 时停在 `PARSED`；再次按同一提交发起默认导入会保留 `build_id` 并创建 `VECTOR_ONLY` 任务直接复用既有切片（见 [repositories.py](../../backend/app/api/v1/repositories.py) 与 [pipeline.py](../../backend/app/indexing/pipeline.py)）。
+- **构建独占 Collection**：每个 `index_build` 使用独立的 Qdrant Collection（`repolens_build_{uuid_hex}`），使 BM25 的 IDF 统计严格作用域化在当前构建内，避免跨仓库混写导致 IDF 漂移，同时支持按构建独立验证与清理。
+- **进度、租约与 Payload**（`index_vectors`，[vectors.py](../../backend/app/indexing/vectors.py)）：每个向量批次写入前检查 Worker 租约，写入后更新进度与心跳；遇到 `Fenced` 时 Worker 立即尝试清理半成品 Collection，巡检进程负责兜底清理。点 Payload 记录 `repo_id`、`version_id`、`is_test`、`symbol_name` 与 `file_path`（与 `path` 一致）。最终提交由 `_finish`（[lifecycle.py](../../backend/app/indexing/lifecycle.py)）核验 PostgreSQL 切片数与 Qdrant 精确点数一致后才置为 `READY`。
 
-`FULL` 将解析和向量化进度分到前后两段。`VECTOR_ONLY` 从 1% 开始，向量批次写入成功后更新进度和心跳，校验通过才到 100%。新写入的 Payload 包含 `repo_id`、`version_id`、`is_test`、`symbol_name`，`file_path` 与既有 `path` 使用同一值。 [进度与 Payload](../../backend/app/indexing/vectors.py#L22-L115) · [精确点数校验](../../backend/app/indexing/lifecycle.py#L91)
+## 2. Dense、BM25 与精排策略
 
-## Dense、BM25 与精排
+- **Dense Embedding**（`EmbeddingProvider`，[remote.py](../../backend/app/providers/remote.py)）：对接 OpenAI 兼容 API，按 `EMBEDDING_BATCH_SIZE` 自动分批，校验返回维数、条数、索引顺序与有限数值。基线评测采用 `text-embedding-v4`（1,024 维）。
+- **Sparse BM25**（[sparse.py](../../backend/app/providers/sparse.py)）：
+  - 分词版本 `repolens_identifiers_v2` 保留完整标识符，同时补充 `snake_case`、`camelCase` 与私有标识符拆词，并先划分相邻 ASCII 与非 ASCII 词段。
+  - 针对 FastEmbed 在客户端侧使用 `avg_len` 计算长度归一化的行为，构建时通过 `corpus_config` 预先按 FastEmbed 实际过滤规则（忽略独立下划线与超长词元）统计真实语料平均长度 `avg_len`，连同分词器版本写入 `index_builds.sparse_config` 供构建与查询双端加载；已有旧版本构建查询时通过 `encoder_for` 沿用各自保存的配置。
+  - 文档侧使用 `embed()`、查询侧使用 `query_embed()`，由 Qdrant 在构建 Collection 内施加 `IDF`。
+- **混合召回与 RRF / Reranker**（`retrieve`、`search_build`，[hybrid.py](../../backend/app/retrieval/hybrid.py)）：
+  - 默认 `DENSE_TOP_K=30`、`BM25_TOP_K=30`、`FUSION_TOP_K=20`、`RERANKER_TOP_N=10`，均可在 `.env` 中覆盖（[config.py](../../backend/app/core/config.py)）。
+  - 关闭精排（`RERANKER_ENABLED=false`）时按 RRF 融合顺序截取前 `RERANKER_TOP_N` 条。
+  - 开启精排但缺配置返回 HTTP `503`，上游失败或响应无效返回 HTTP `502`；`RerankerProvider` 支持 API 前缀（自动拼接 `/rerank`）或完整 `/reranks` 地址。
+  - 远程 Embedding 与精排对 `429`、`5xx` 与网络异常执行带抖动的指数退避有限重试。
+- `ChatModelProvider`（[remote.py](../../backend/app/providers/remote.py)）已提供 OpenAI 兼容 Chat 封装，当前仓库版本的构建与搜索链路仅依赖 Embedding 与按需开启的 Reranker。
 
-- Dense 通过 OpenAI 兼容 Embedding API 编码。Provider 自动按 `EMBEDDING_BATCH_SIZE` 分批，并校验向量维数、条数、索引和有限数值。百炼 `text-embedding-v4` 当前采用默认 1024 维，批量 10。 [Embedding Provider](../../backend/app/providers/remote.py#L108) · [百炼接口说明](https://help.aliyun.com/zh/model-studio/embedding-interfaces-compatible-with-openai)
-- BM25 v2 保留完整标识符并加上蛇形、驼峰和私有标识符的拆词，先划分相邻的 ASCII 和非 ASCII 词段。`avg_len` 按 FastEmbed 实际过滤规则统计，独立下划线和超长词元不计数。新构建保存 `repolens_identifiers_v2`，已有 v1 构建查询沿用各自的词元处理。文档用 `embed()`，查询用 `query_embed()`，Qdrant 在构建 Collection 内施加 IDF。 [预处理与语料配置](../../backend/app/providers/sparse.py#L26) · [按构建配置取编码器](../../backend/app/providers/sparse.py#L88)
-- 混合模式默认 Dense 30、BM25 30、RRF 20、精排前 10。`DENSE_TOP_K`、`BM25_TOP_K`、`FUSION_TOP_K`、`RERANKER_TOP_N` 均可在 `.env` 配置。关闭精排后按融合顺序取前 `RERANKER_TOP_N` 条。HTTP 保留各路排名，内部混合调用可通过 `include_debug=False` 省去独立排名查询。 [配置](../../backend/app/core/config.py#L56-L59) · [召回](../../backend/app/retrieval/hybrid.py#L86) · [检索编排](../../backend/app/retrieval/hybrid.py#L161)
-- 精排缺配置返回 HTTP 503，上游失败或响应无效返回 HTTP 502。百炼使用完整的 `/reranks` 地址，使用 API 前缀时默认拼接 `/rerank`。远程 Embedding 和精排会对 429、5xx 和网络异常做带抖动的指数退避，日志记录服务名、状态和尝试次数。 [模型请求](../../backend/app/providers/remote.py#L66) · [精排 Provider](../../backend/app/providers/remote.py#L156)
-- Chat Provider 封装了 LangChain ChatOpenAI 的工具调用、结构化输出和流式调用，`generate()` 和 `stream()` 的默认温度均为 0.0。向量构建与搜索使用 Embedding 和按需开启的精排配置。 [Chat Provider](../../backend/app/providers/remote.py#L22)
+## 3. 搜索接口
 
-## 搜索调用
+默认 Compose 端口映射为 `8000`（可通过 `.env` 中的 `BACKEND_HOST_PORT` 调整）：
 
 ```bash
-curl -fsS http://127.0.0.1:18000/api/v1/search \
+curl -fsS http://localhost:8000/api/v1/search \
   -H 'Content-Type: application/json' \
-  -d '{"build_id":"替换为 READY 构建 ID","query":"客户端如何处理重定向？","mode":"hybrid"}'
+  -d '{"build_id":"<READY_BUILD_ID>","query":"HTTPX 如何处理 301/302/303 重定向？","mode":"hybrid"}'
 ```
 
-`mode` 缺省为 `hybrid`。指定 `dense` 时只走稠密召回。响应的 `dense`、`sparse`、`fused`、`reranked` 保存各路排名和对应分数。`results` 提供实际代码、文件路径、符号及 `source_spans`，行区间采用从 1 开始的闭区间。仅显式指定的 `READY` 构建可搜索，未就绪返回 HTTP 409。 [HTTP 路由](../../backend/app/api/v1/search.py#L10) · [请求与响应](../../backend/app/retrieval/hybrid.py#L22-L61)
+- `mode` 默认为 `hybrid`，设为 `dense` 时仅走稠密召回；可选参数包括 `top_k`、`include_tests`、`only_tests`、`expand_graph`、`build_context`、`max_context_chunks` 与 `intent`（[search.py](../../backend/app/api/v1/search.py)、`SearchRequest`）。
+- 仅允许检索状态为 `READY` 的构建，否则返回 HTTP `409 BUILD_NOT_READY`。
+- 响应包含 `dense`、`sparse`、`fused`、`reranked` 各路排名及 `results`（含 `path`、`qualified_name` 与 1-based 闭区间 `source_spans`）；开启 `build_context` 与 `expand_graph` 时额外返回 `baseline_context_pack`、`graph_expanded` 与 `context_pack`。
 
-## 检索基线
+## 4. 检索与代码图评测基线
 
-G0 使用固定窗口 Dense，G1 使用 AST Dense，G2 使用同一 AST 构建的 Dense、BM25、RRF 和精排。固定窗口以 1200 个 token 为窗口、100 个 token 为重叠，源字节偏移对应 UTF-8 完整字符。20 题在 Typer 和 HTTPX 的锁定提交上维护。16 道可答题汇总 File、Symbol、Span Recall@10 和 MRR@10，4 道无答案题单独记录召回现象。 [固定窗口](../../backend/app/indexing/chunker.py#L60) · [题集](../evaluations/phase2_questions.json) · [计分](../../infra/verify_phase2_runtime.py#L139)
+评测题集 [phase2_questions.json](../evaluations/phase2_questions.json) 基于锁定提交的 `fastapi/typer`（`38cbb1f4784f116cfc77c0fff7ecd3cad8aa2275`）与 `encode/httpx`（`26d48e0634e6ee9cdc0533996db289ce4b430177`）共 20 题（16 道可答题计入指标，4 道无答案题单列观察召回结果）。
 
-`make verify-phase2` 默认读取 `~/projects/repolens-benchmark-source/{typer,httpx}` 下的锁定源码。可用 `python3 infra/verify_phase2_runtime.py --source-root 路径 --annotations-only` 仅核对题目。脚本会为缺失的源码检出打印克隆和锁定提交命令。Compose 后端及模型可用时，评测先准备版本快照，再为每个仓库创建两份新评估索引并调用真实端点。评估构建保存在当前栈，清理时仅可在可丢弃全部相关构建的独立评测栈删除对应仓库。 [源码核对](../../infra/verify_phase2_runtime.py#L71) · [评测调度](../../infra/verify_phase2_runtime.py#L177)
+### 复现入口
 
-2026-11-20 Review 复测用 BM25 v2 新建四个评估索引，并核验每个索引的精确点数与 Payload。评测使用百炼 `text-embedding-v4`（1024 维，批量 10）和 `qwen3-rerank`。三个组别在 16 道可答题上的实测指标如下。 [实测报告](../evaluations/phase2_baseline.json) · [走查记录](../walkthroughs/phase_2_guide.md)
+- `make verify-phase2`（调用 [verify_phase2_runtime.py](../../infra/verify_phase2_runtime.py)）：可通过 `--source-root <path> --annotations-only` 仅核对题目与源码定义；连接已启动的 Compose 后端时创建固定窗口（1,200 Token 窗口 / 100 Token 重叠，`fixed_chunks`）与 AST 评估构建并输出报告。
+- `make verify-phase3`（调用 [verify_phase3_runtime.py](../../infra/verify_phase3_runtime.py)）：基于同一批精排命中运行 G2 vs G3 同口径对照、限槽 Top-10 对照、个性化 RepoMap 覆盖率评测与 50 条图边分层抽检。
+- 单元测试见 [test_retrieval.py](../../backend/tests/unit/test_retrieval.py)。
+
+### 已录制 G0–G2 检索基线（16 道可答题）
+
+配置：BM25 `repolens_identifiers_v2`、`text-embedding-v4`（1,024 维）、`qwen3-rerank`、`Dense 30 / BM25 30 / RRF 20 / Top-N 10`。完整数据见 [phase2_baseline.json](../evaluations/phase2_baseline.json)。
 
 | 组别 | File Recall@10 | Symbol Recall@10 | Span Recall@10 | MRR@10 |
-| --- | ---: | ---: | ---: | ---: |
-| G0 固定窗口 Dense | 87.50% | 81.25% | 81.25% | 0.221007 |
-| G1 AST Dense | 93.75% | 79.17% | 79.17% | 0.579241 |
-| G2 AST 混合 + 精排 | 100.00% | 93.75% | 93.75% | 0.864583 |
+| :--- | ---: | ---: | ---: | ---: |
+| G0 固定窗口 + Dense | 87.50% | 81.25% | 81.25% | 0.221007 |
+| G1 AST + Dense | 93.75% | 79.17% | 79.17% | 0.579241 |
+| G2 AST + Hybrid + Reranker | 100.00% | 93.75% | 93.75% | 0.864583 |
+
+4 道无答案题（`typer-09`、`typer-10`、`httpx-09`、`httpx-10`）未计入上述均值；纯检索阶段仍会返回相似度最高的候选片段，详见报告明细。
+
+### 已录制 G2 vs G3 同口径对照（16 道可答题）
+
+同一次 `/search` 调用内复用同一批精排命中与同一套 `ContextBuilder`，避免重排波动干扰。完整数据见 [phase3_g2_vs_g3.json](../evaluations/phase3_g2_vs_g3.json)。
+
+| 对照口径 | 组别 | File Recall | Symbol Recall | Span Recall | MRR | 说明 |
+| :--- | :--- | ---: | ---: | ---: | ---: | :--- |
+| 严格 Top-10（`top_k=10`） | `G2_context_at_10` | 100.00% | 93.75% | 93.75% | 0.864583 | 精排命中 |
+| 严格 Top-10（`top_k=10`） | `G3_context_at_10` | 100.00% | 93.75% | 93.75% | 0.864583 | 同源命中 + 图邻居，前 10 条计分 |
+| 限槽 Top-10（`top_k=6, max_chunks=10`） | `G2_core6_at_10` | 96.88% | 90.62% | 90.62% | 0.864583 | 6 条核心精排命中 |
+| 限槽 Top-10（`top_k=6, max_chunks=10`） | `G3_core6_graph_at_10` | 96.88% | 96.88% | 90.62% | 0.864583 | 6 条核心命中 + 至多 4 条图邻居 |
+| 完整证据包（`<=12` 块、`<=8,000` Tokens） | `G3_full_pack` | 100.00% | 100.00% | 93.75% | 0.864583 | 平均 11.56 块 / 5,279.3 Tokens |
+
+说明：在该 20 题小规模基准的 4 道跨文件题上，G2 严格 Top-10 已达到 100% 召回上限（天花板效应），因此严格 Top-10 下 G2 与 G3 持平；在限制核心槽位（`top_k=6`）以及评估 1,500 Token 预算的 RepoMap 展示覆盖率（`62.50% -> 96.88%`）时，代码图扩展与个性化 PageRank 展现出可量化的补充效果。
