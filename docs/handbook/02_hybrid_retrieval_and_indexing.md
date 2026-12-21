@@ -44,7 +44,7 @@ curl -fsS http://localhost:8000/api/v1/search \
 
 - `make verify-phase2`（调用 [verify_phase2_runtime.py](../../infra/verify_phase2_runtime.py)）：可通过 `--source-root <path> --annotations-only` 仅核对题目与源码定义；连接已启动的 Compose 后端时创建固定窗口（1,200 Token 窗口 / 100 Token 重叠，`fixed_chunks`）与 AST 评估构建并输出报告。
 - `make verify-phase3`（调用 [verify_phase3_runtime.py](../../infra/verify_phase3_runtime.py)）：基于同一批精排命中运行 G2 vs G3 同口径对照、限槽 Top-10 对照、个性化 RepoMap 覆盖率评测与 50 条图边分层抽检。
-- 单元测试见 [test_phase2_retrieval.py](../../backend/tests/unit/test_phase2_retrieval.py)。
+- 单元测试见 [test_retrieval.py](../../backend/tests/unit/test_retrieval.py)。
 
 ### 已录制 G0–G2 检索基线（16 道可答题）
 

@@ -58,6 +58,6 @@
 
 ## 6. 测试覆盖与核验结果
 
-- **单元测试**（[test_phase3_code_graph.py](../../backend/tests/unit/test_phase3_code_graph.py)）：覆盖词法遮蔽、多层闭包由近到远查找、点分导入同名别名重绑定、跨文件重绑定、接收者（`self` / `cls`）重绑定、`match` 与 `nonlocal` 捕获、C3 MRO 与不完整多继承保护、`super()` 解析、PageRank 预算、超长行 `line_span_part` 字节边界、`fixed_window` 字节映射、紧预算下合并回退保核心证据，以及图边核验器负例回归。
-- **集成测试**（[test_phase3_graph_api.py](../../backend/tests/integration/test_phase3_graph_api.py)）：覆盖 PostgreSQL 图边持久化、25 调用方分页截断、RepoMap 超限钳位、`max_context_chunks` 默认/超限/收紧三态、搜索过滤参数与装饰类声明头上下文构建。
+- **单元测试**（[test_code_graph.py](../../backend/tests/unit/test_code_graph.py)）：覆盖词法遮蔽、多层闭包由近到远查找、点分导入同名别名重绑定、跨文件重绑定、接收者（`self` / `cls`）重绑定、`match` 与 `nonlocal` 捕获、C3 MRO 与不完整多继承保护、`super()` 解析、PageRank 预算、超长行 `line_span_part` 字节边界、`fixed_window` 字节映射、紧预算下合并回退保核心证据，以及图边核验器负例回归。
+- **集成测试**（[test_graph_api.py](../../backend/tests/integration/test_graph_api.py)）：覆盖 PostgreSQL 图边持久化、25 调用方分页截断、RepoMap 超限钳位、`max_context_chunks` 默认/超限/收紧三态、搜索过滤参数与装饰类声明头上下文构建。
 - **实测图边核验**：使用 [verify_phase3_runtime.py](../../infra/verify_phase3_runtime.py)（基于锁定源码 Python AST 与符号表进行三态核验）对 `fastapi/typer` 与 `encode/httpx` 分层抽检 50 条边，结果为 **47 条 `CORRECT` / 0 条 `INCORRECT` / 3 条 `UNVERIFIED`**（已核验样本准确率 47/47 = 100%，静态确认率 47/50 = 94%），3 条无法静态确认的边均位于 `UNIQUE_GLOBAL_HEURISTIC`。1,500 Token 预算下，实际展示文件覆盖率从全局 RepoMap 的 62.50% 提升至个性化 RepoMap 的 96.88%（跨文件 4 题由 50.00% 提升至 87.50%）。完整数据见 [phase3_g2_vs_g3.json](../evaluations/phase3_g2_vs_g3.json)。
